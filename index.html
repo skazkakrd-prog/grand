@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Александр Гранд — иллюзионист в Краснодаре | Фокусник на свадьбу и праздник</title>
-  <meta name="description" content="Иллюзионист Александр Гранд — фокусник в Краснодаре на свадьбу, корпоратив и детский праздник. Большие иллюзии: левитация, телепортация. Выступления в Сочи, Москве и по югу России.">
+  <title>Александр Гранд — Иллюзионист в Краснодаре | Шоу для свадьбы и корпоратива</title>
+  <meta name="description" content="Иллюзионист Александр Гранд. Welcome-зона, взрослые и детские шоу. Левитация, гипноз, распиливание. Краснодар и Юг России.">
 
   <style>
     :root {
@@ -53,7 +53,7 @@
     }
     @keyframes drift { to { transform: translateX(6%) translateY(-4%); } }
 
-    /* ---------- герой ---------- */
+    /* ---------- герой (теперь с фото) ---------- */
     .hero {
       min-height: 100vh;
       display: flex; align-items: center;
@@ -61,9 +61,10 @@
       z-index: 1;
     }
     .hero-bg { position: absolute; inset: 0; z-index: 0; }
-    .hero-bg video, .hero-bg .fallback {
+    .hero-bg img, .hero-bg .fallback {
       position: absolute; inset: 0; width: 100%; height: 100%;
-      object-fit: cover;
+      object-fit: cover; /* Ключевое свойство: фото заполнит экран, не искажаясь */
+      z-index: 1;
     }
     .fallback {
       background:
@@ -71,23 +72,12 @@
         radial-gradient(ellipse 60% 45% at 50% -5%, rgba(123,92,255,.30), transparent 60%),
         linear-gradient(180deg, #0B0B12 0%, #151224 55%, #0B0B12 100%);
     }
-    /* прожекторы */
-    .fallback::before, .fallback::after {
-      content: ''; position: absolute; top: -20%; width: 34vw; height: 140%;
-      transform: rotate(18deg); transform-origin: top;
-      background: linear-gradient(180deg, rgba(255,255,255,.10), transparent 70%);
-      filter: blur(24px);
-      animation: sweep 9s ease-in-out infinite alternate;
-    }
-    .fallback::before { left: 8%; }
-    .fallback::after { right: 8%; transform: rotate(-18deg); animation-delay: -4.5s; }
-    @keyframes sweep { to { transform: rotate(6deg); } }
-
     .hero-bg .veil {
       position: absolute; inset: 0;
-      background: linear-gradient(180deg, rgba(11,11,18,.35), rgba(11,11,18,.75) 75%, var(--bg));
+      background: linear-gradient(180deg, rgba(11,11,18,.35), rgba(11,11,18,.85) 85%, var(--bg));
+      z-index: 2;
     }
-    .hero .wrap { position: relative; z-index: 2; text-align: center; }
+    .hero .wrap { position: relative; z-index: 3; text-align: center; }
 
     .kicker {
       display: inline-block;
@@ -131,7 +121,7 @@
 
     .scroll-hint {
       position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%);
-      z-index: 2; color: var(--muted); font-size: 22px; text-decoration: none;
+      z-index: 3; color: var(--muted); font-size: 22px; text-decoration: none;
       animation: bounce 1.8s infinite;
     }
     @keyframes bounce { 0%,100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, 10px); } }
@@ -148,29 +138,29 @@
     }
     .sec-head p { color: var(--muted); margin-top: 14px; }
 
-    /* форматы */
+    /* форматы - 4 колонки */
     .formats {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 22px;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
     }
     .fcard {
       background: var(--card);
       border: 1px solid rgba(255,255,255,.08);
-      border-radius: 18px; padding: 34px 30px;
+      border-radius: 18px; padding: 30px;
       position: relative; transition: transform .3s, border-color .3s;
+      display: flex; flex-direction: column;
     }
     .fcard:hover { transform: translateY(-6px); border-color: var(--line); }
     .fcard .tag {
-      font-size: 12px; letter-spacing: .25em; text-transform: uppercase; color: var(--violet);
+      font-size: 11px; letter-spacing: .25em; text-transform: uppercase; color: var(--violet);
+      margin-bottom: 12px;
+      display: block;
     }
-    .fcard h3 { font-size: 24px; margin: 10px 0 6px; }
-    .fcard .price { font-size: 30px; color: var(--gold); margin-top: 14px; }
-    .fcard .price small { font-size: 14px; color: var(--muted); }
-    .fcard ul { list-style: none; margin-top: 16px; }
-    .fcard li { padding: 7px 0 7px 26px; position: relative; color: #cfc8de; font-size: 15px; }
-    .fcard li::before { content: '✦'; position: absolute; left: 0; color: var(--gold); font-size: 12px; }
-    .fcard .btn { width: 100%; margin-top: 22px; padding: 14px; font-size: 15px; }
-
-    .fcard.kids { grid-column: 1 / -1; display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; align-items: center; }
+    .fcard h3 { font-size: 22px; margin: 0 0 16px; }
+    .fcard .desc { color: var(--muted); margin-bottom: 20px; font-size: 15px; }
+    .fcard ul { list-style: none; margin-top: 0; padding-left: 0; }
+    .fcard li { padding: 8px 0; color: #dcd6e8; font-size: 14px; border-bottom: 1px solid rgba(255,255,255,.05); }
+    .fcard li:last-child { border-bottom: none; }
+    .fcard .btn { width: 100%; margin-top: auto; padding: 14px; font-size: 15px; }
 
     /* шаги */
     .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
@@ -299,15 +289,13 @@
     .reveal.on { opacity: 1; transform: none; }
 
     /* ---------- адаптив ---------- */
-    @media (max-width: 900px) {
-      .steps { grid-template-columns: repeat(2, 1fr); }
+    @media (max-width: 1200px) {
+      .formats { grid-template-columns: repeat(2, 1fr); }
       .vgrid { grid-template-columns: repeat(2, 1fr); }
-      .fcard.kids { grid-template-columns: 1fr; }
     }
-    @media (max-width: 640px) {
-      section { padding: 64px 0; }
+    @media (max-width: 768px) {
       .formats { grid-template-columns: 1fr; }
-      .steps { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: repeat(2, 1fr); }
       .vgrid { grid-template-columns: 1fr 1fr; gap: 10px; }
       .rev { padding: 30px 20px; }
       .btn { width: 100%; }
@@ -317,27 +305,26 @@
 </head>
 <body>
 
-<!-- ===== 1. ПЕРВЫЙ ЭКРАН ===== -->
+<!-- ===== 1. ПЕРВЫЙ ЭКРАН (С ФОТО) ===== -->
 <header class="hero" id="top">
   <div class="hero-bg">
-    <div class="fallback" aria-hidden="true"></div>
-    <!-- Положите рядом файл hero.mp4 — видео включится автоматически.
-    <video autoplay muted loop playsinline poster="hero-poster.webp" src="hero.mp4"></video> -->
+    <!-- ВАЖНО: Файл hero.jpg должен лежать в той же папке, что и index.html -->
+    <img src="hero.jpg" alt="Иллюзионист Александр Гранд на сцене" loading="lazy">
     <div class="veil" aria-hidden="true"></div>
   </div>
   <div class="wrap" data-parallax>
     <span class="kicker">Иллюзионное шоу · Краснодар</span>
-    <h1>Александр Гранд — иллюзионное шоу, которое невозможно забыть</h1>
-    <p class="sub">Свадьбы · Корпоративы · Детские праздники · Краснодар и весь юг России</p>
+    <h1>Александр Гранд — магия, которая случается здесь и сейчас</h1>
+    <p class="sub">Welcome-зона, взрослые и детские шоу. Масштабные иллюзионы и интерактивы.</p>
     <div class="btn-row">
       <a class="btn btn-solid" href="https://wa.me/79298338488" target="_blank" rel="noopener">Заказать шоу</a>
-      <a class="btn btn-ghost" href="#video">Смотреть видео</a>
+      <a class="btn btn-ghost" href="#formats">Смотреть форматы</a>
     </div>
   </div>
   <a class="scroll-hint" href="#formats" aria-label="Листайте вниз">⌄</a>
 </header>
 
-<!-- ===== 2. ФОРМАТЫ ШОУ ===== -->
+<!-- ===== 2. ФОРМАТЫ ШОУ (4 КОЛОНКИ) ===== -->
 <section id="formats">
   <div class="beams" aria-hidden="true"></div>
   <div class="wrap">
@@ -348,46 +335,91 @@
     </div>
 
     <div class="formats">
+      <!-- Колонка 1: Welcome -->
+      <article class="fcard reveal">
+        <span class="tag">Welcome-зона</span>
+        <h3>Необычная встреча гостей</h3>
+        <p class="desc">30 минут магии у входа. Задаем празднику волшебную атмосферу с первой минуты.</p>
+        <ul>
+          <li>Фокусное сопровождение встречи гостей</li>
+          <li>Карточные трюки и ментализм для первых пришедших</li>
+          <li>Создание «вау-эффекта» до начала основной программы</li>
+        </ul>
+        <a class="btn btn-ghost" href="https://wa.me/79298338488" target="_blank" rel="noopener">Обсудить Welcome</a>
+      </article>
+
+      <!-- Колонка 2: Средний формат -->
       <article class="fcard reveal">
         <span class="tag">Средний формат</span>
-        <h3>Камерное чудо рядом с гостями</h3>
-        <div class="price">от 20 000 ₽</div>
+        <h3>25 минут чистого волшебства</h3>
+        <p class="desc">Для камерных свадеб и корпоративов до 50 гостей. Максимум интерактива.</p>
         <ul>
-          <li>До 50 зрителей</li>
-          <li>20–25 минут программы</li>
-          <li>Карточная магия и ментализм</li>
-          <li>Интерактив с гостями</li>
+          <li>🔮 «Появление бутылок» из ниоткуда</li>
+          <li>❌ Интерактив с залом «Крестики-нолики»</li>
+          <li>🥳 Интерактив «Счастливчик»</li>
+          <li>🔨 Разбивание телефона зрителя (реквизит предоставляется)</li>
+          <li>🧠 Чтение мыслей на расстоянии</li>
+          <li>🚬 Прожигание пиджака зрителя сигаретой</li>
+          <li>🍷 «Тест на трезвость» — манипуляции с верёвкой</li>
+          <li>⚡ Освобождение Фокусника от веревок</li>
+          <li>🪚 Распиливание любого гостя из зала!</li>
         </ul>
-        <a class="btn btn-ghost" href="https://wa.me/79298338488" target="_blank" rel="noopener">Обсудить в WhatsApp</a>
+        <a class="btn btn-ghost" href="https://wa.me/79298338488" target="_blank" rel="noopener">Обсудить программу</a>
       </article>
 
+      <!-- Колонка 3: Крупный формат -->
       <article class="fcard reveal">
         <span class="tag">Крупный формат</span>
-        <h3>Иллюзии уровня concert hall</h3>
-        <div class="price">60 000 ₽</div>
+        <h3>40 минут масштабных иллюзионов</h3>
+        <p class="desc">Для больших залов и более 50 гостей. Шоу уровня концертной программы.</p>
         <ul>
-          <li>От 50 зрителей, 30–35 минут</li>
-          <li>Левитация человека</li>
-          <li>Побег из колец · Прохождение через лист металла</li>
-          <li>Телепортация · Снежный шторм</li>
+          <li>🔮 «Появление бутылок»</li>
+          <li>❌ Интерактив «Крестики-нолики»</li>
+          <li>🥳 Интерактив «Счастливчик»</li>
+          <li>🔨 Разбивание телефона зрителя</li>
+          <li>🧠 Чтение мыслей</li>
+          <li>😵 Сеанс «гипноза» (постановочный)</li>
+          <li>🍷 «Тест на трезвость» с верёвкой</li>
+          <li>⚡ Освобождение от верёвок</li>
+          <li>🪚 Распиливание гостя</li>
+          <li>👯 Работа с ассистенткой</li>
+          <li>🕊️ Иллюзион «Левитация человека»</li>
+          <li>⛓️ Иллюзион «Побег из колец»</li>
+          <li>🛡️ Иллюзион «Прохождение через лист металла»</li>
+          <li>🌀 Иллюзион «Телепорт»</li>
+          <li>❄️ Снежный шторм (спецэффект)</li>
         </ul>
-        <a class="btn btn-ghost" href="https://wa.me/79298338488" target="_blank" rel="noopener">Обсудить в Telegram</a>
+        <a class="btn btn-ghost" href="https://wa.me/79298338488" target="_blank" rel="noopener">Обсудить масштаб</a>
       </article>
 
-      <article class="fcard kids reveal">
-        <div>
-          <span class="tag">Детские программы</span>
-          <h3>Чудо, которое дети запомнят</h3>
-          <div class="price">от 9 000 ₽ <small>· от 25 до 60 минут</small></div>
-          <ul>
-            <li>Волшебство без «детского стока» — уважение к юному зрителю</li>
-            <li>Каждый ребёнок участвует в фокусах</li>
-            <li>Шары, сюрпризы и фото с фокусником</li>
-          </ul>
-        </div>
-        <div>
-          <a class="btn btn-mess" href="https://wa.me/79298338488" target="_blank" rel="noopener">Написать в WhatsApp</a>
-        </div>
+      <!-- Колонка 4: Детские программы -->
+      <article class="fcard reveal">
+        <span class="tag">Детские программы</span>
+        <h3>Чудо для детей и родителей</h3>
+        <p class="desc">Каждый ребенок становится частью шоу. Без скучных «детских» фокусов.</p>
+        <ul>
+          <li>Участие детей во всех фокусах</li>
+          <li>Появление морской свинки</li>
+          <li>Фокус «три верёвки» (становятся одинаковыми)</li>
+          <li>Интерактив «Волшебный Пиджак»</li>
+          <li>Появление 1,5 метровой волшебной палочки из кармана</li>
+          <li>Превращение бумаги в деньги</li>
+          <li>Фокус с платками (перемещение, исчезновение)</li>
+          <li>Фокус с поролоновыми шариками (перемещение, умножение)</li>
+          <li>Фокус «пять журналов из одного»</li>
+          <li>Непослушная волшебная палочка</li>
+          <li>Появление 6 волшебных палочек</li>
+          <li>Появление кролика</li>
+          <li>Исчезновение молока</li>
+          <li>Горящий кошелек</li>
+          <li>Разорванная газета становится целой</li>
+          <li>Освобождение фокусника от веревки</li>
+          <li>Появление живой рыбки из рисунка именинника</li>
+          <li>Интерактив «Крестики-нолики»</li>
+          <li>Иллюзион «Левитация именинника»</li>
+          <li>Распиливание зрителя (от 10 лет!)</li>
+        </ul>
+        <a class="btn btn-mess" href="https://wa.me/79298338488" target="_blank" rel="noopener">Написать в WhatsApp</a>
       </article>
     </div>
   </div>
@@ -423,7 +455,7 @@
       <p>Кадры с реальных праздников в Краснодаре, Сочи и Москве</p>
     </div>
     <div class="vgrid">
-      <!-- Замените data-src на ссылки ваших видео (VK Video / YouTube embed) -->
+      <!-- Замените data-src на ссылки ваших видео -->
       <figure class="vcard reveal" data-video="ссылка-на-видео-1"><div class="play" title="Смотреть"></div><figcaption>Левитация — свадьба, Краснодар</figcaption></figure>
       <figure class="vcard reveal" data-video="ссылка-на-видео-2"><div class="play" title="Смотреть"></div><figcaption>Телепортация — корпоратив</figcaption></figure>
       <figure class="vcard reveal" data-video="ссылка-на-видео-3"><div class="play" title="Смотреть"></div><figcaption>Детское шоу — день рождения</figcaption></figure>
@@ -492,63 +524,47 @@
 </section>
 
 <footer>
-  <p><strong>Александр Гранд</strong> · фокусник-иллюзионист · Краснодар</p>
-  <p><a href="https://vk.ru/alexandr_grand" target="_blank" rel="noopener">vk.ru/alexandr_grand</a> · ИП Гранд А. А.</p>
+  <div class="wrap">
+    <p>&copy; 2024 Александр Гранд. Иллюзионное шоу.</p>
+    <p style="margin-top: 8px; font-size: 12px; color: #666;">Сайт-визитка. Не является публичной офертой.</p>
+  </div>
 </footer>
 
-<a class="float-wa" href="https://wa.me/79298338488" target="_blank" rel="noopener" aria-label="Написать в WhatsApp">💬</a>
+<a href="https://wa.me/79298338488" class="float-wa" target="_blank" rel="noopener">💬</a>
 
 <script>
-  // появление блоков при скролле
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } });
-  }, { threshold: .12 });
-  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  // Простой скрипт для плавного появления элементов при скролле
+  document.addEventListener('DOMContentLoaded', () => {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('on');
+        }
+      });
+    }, { threshold: 0.1 });
 
-  // лёгкий параллакс контента героя
-  const hero = document.querySelector('.hero');
-  const heroContent = document.querySelector('[data-parallax]');
-  window.addEventListener('scroll', () => {
-    const y = window.scrollY;
-    if (y < window.innerHeight) heroContent.style.transform = `translateY(${y * .28}px)`;
-  }, { passive: true });
-
-  // карусель отзывов
-  const track = document.getElementById('carTrack');
-  const nav = document.getElementById('carNav');
-  const slides = track.children.length;
-  let idx = 0;
-  for (let i = 0; i < slides; i++) {
-    const d = document.createElement('button');
-    d.className = 'dot' + (i === 0 ? ' on' : '');
-    d.setAttribute('aria-label', 'Отзыв ' + (i + 1));
-    d.onclick = () => go(i);
-    nav.appendChild(d);
-  }
-  function go(i) {
-    idx = (i + slides) % slides;
-    track.style.transform = `translateX(-${idx * 100}%)`;
-    nav.querySelectorAll('.dot').forEach((d, j) => d.classList.toggle('on', j === idx));
-  }
-  let auto = setInterval(() => go(idx + 1), 6000);
-  nav.addEventListener('click', () => { clearInterval(auto); auto = setInterval(() => go(idx + 1), 6000); });
-
-  // заглушки видео-превью: клик — сообщение о замене ссылки
-  document.querySelectorAll('.vcard').forEach(v => {
-    v.addEventListener('click', () => {
-      if (v.dataset.video.startsWith('ссылка')) alert('Замените data-video на ссылку вашего видео (VK Video или YouTube embed).');
-      else window.open(v.dataset.video, '_blank');
+    document.querySelectorAll('.reveal').forEach((el) => {
+      observer.observe(el);
     });
-  });
 
-  // форма: подставьте свой приём заявок (Telegram-бот, Google Sheets, CRM)
-  document.getElementById('leadForm').addEventListener('submit', e => {
-    e.preventDefault();
-    const name = e.target.name.value.trim();
-    const phone = e.target.phone.value.trim();
-    const msg = encodeURIComponent('Заявка с сайта: ' + name + ', телефон ' + phone);
-    window.open('https://wa.me/79298338488?text=' + msg, '_blank');
-    e.target.reset();
+    // Простой слайдер отзывов (без библиотек)
+    const track = document.getElementById('carTrack');
+    const items = document.querySelectorAll('.rev');
+    const nav = document.getElementById('carNav');
+    
+    if(track && items.length > 0) {
+      items.forEach((item, index) => {
+        const dot = document.createElement('button');
+        dot.classList.add('dot');
+        if(index === 0) dot.classList.add('on');
+        dot.addEventListener('click', () => {
+          track.style.transform = `translateX(-\${index * 100}%)`;
+          document.querySelectorAll('.dot').forEach(d => d.classList.remove('on'));
+          dot.classList.add('on');
+        });
+        nav.appendChild(dot);
+      });
+    }
   });
 </script>
 </body>
