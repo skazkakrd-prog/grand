@@ -5,6 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Александр Гранд — Иллюзионист в Краснодаре и крае | Шоу для свадьбы и корпоратива</title>
   <meta name="description" content="Иллюзионист Александр Гранд. Welcome-зона, взрослые и детские шоу. Левитация, гипноз, распиливание. Краснодар и юг России.">
+  <meta name="theme-color" content="#0B0B12">
+  <link rel="icon" type="image/png" href="favicon.png">
+
+  <!-- Превью при отправке ссылки в WhatsApp / VK / Telegram -->
+  <meta property="og:title" content="Александр Гранд — фокусник-иллюзионист в Краснодаре">
+  <meta property="og:description" content="Шоу для свадеб, корпоративов и детских праздников. Левитация, гипноз, распиливание.">
+  <meta property="og:image" content="https://skazkakrd-prog.github.io/grand/img/6.webp">
+  <meta property="og:url" content="https://skazkakrd-prog.github.io/grand/">
+  <meta property="og:type" content="website">
 
   <style>
     :root {
@@ -61,7 +70,7 @@
       padding: 120px 0 80px;
       position: relative;
       z-index: 1;
-      /* Страховка №1: CSS-фон. Фото покажется, даже если тег img не сработает */
+      /* Страховка: CSS-фон. Фото покажется, даже если тег img не сработает */
       background: url('hero-desktop.jpg') no-repeat center top / cover;
     }
 
@@ -330,7 +339,6 @@
         background: url('hero-mobile.jpg') no-repeat center top / cover;
       }
 
-      /* Контейнер тянется до самого низа первого экрана */
       .hero .wrap {
         flex: 1;
         display: flex;
@@ -338,8 +346,6 @@
         padding-bottom: 24px;
       }
 
-      /* Зона текста: занимает всё место над кнопками,
-         контент центрируется, а padding-top смещает его чуть ниже середины */
       .hero-content {
         flex: 1;
         display: flex;
@@ -352,7 +358,6 @@
       .hero h1 { font-size: clamp(28px, 8vw, 40px); }
       .hero .sub { margin-top: 14px; font-size: 14px; }
 
-      /* Кнопки: обычный поток, сразу после зоны текста — у нижнего края блока */
       .hero .btn-row {
         position: static;
         margin-top: 0;
@@ -362,7 +367,6 @@
       }
       .hero .btn-row .btn { width: 100%; }
 
-      /* Стрелка прокрутки не нужна — внизу кнопки */
       .scroll-hint { display: none; }
 
       .steps { grid-template-columns: 1fr; gap: 14px; }
@@ -377,7 +381,6 @@
       .btn { width: 100%; }
       .btn-row { flex-direction: column; align-items: stretch; }
 
-      /* Компактная фиксированная плашка */
       .top-kicker { padding: 8px 0; }
       .top-kicker .kicker { padding: 4px 12px; font-size: 10px; }
     }
@@ -387,7 +390,6 @@
 
 <!-- ===== 1. ПЕРВЫЙ ЭКРАН ===== -->
 <header class="hero" id="top">
-  <!-- Фиксированная плашка сверху -->
   <div class="top-kicker">
     <span class="kicker">Иллюзионное шоу · Краснодар и край</span>
   </div>
@@ -402,13 +404,11 @@
   <div class="hero-overlay" aria-hidden="true"></div>
 
   <div class="wrap">
-    <!-- Текст (на мобильном — чуть ниже середины экрана) -->
     <div class="hero-content">
       <h1>Александр Гранд — магия, в которую верят!</h1>
       <p class="sub">Свадьбы · Корпоративы · Детские праздники</p>
     </div>
 
-    <!-- Кнопки (на мобильном — у самого низа первого экрана) -->
     <div class="btn-row">
       <a class="btn btn-gold" href="https://wa.me/79298338488?text=Здравствуйте!%20Хочу%20узнать%20свободные%20даты" target="_blank" rel="noopener">Узнать свободные даты</a>
       <a class="btn btn-ghost" href="https://max.ru/u/f9LHodD0cOL1PSbwYiwrNb6st-1SlqnVpROxo1EkTv89G2EOQGB6jh9xgpo" target="_blank" rel="noopener">Написать в MAX</a>
@@ -437,7 +437,7 @@
           <li>Карточные трюки и ментализм</li>
           <li>Волшебная атмосфера с первой минуты</li>
         </ul>
-        <a class="btn btn-gold" href="https://wa.me/79298338488" target="_blank" rel="noopener">Написать в WhatsApp</a>
+        <a class="btn btn-gold" href="https://wa.me/79298338488?text=Здравствуйте!%20Интересует%20Welcome-зона" target="_blank" rel="noopener">Написать в WhatsApp</a>
       </article>
 
       <article class="fcard reveal">
@@ -454,7 +454,7 @@
           <li>⚡ Освобождение Фокусника от веревок</li>
           <li>🪚 Распиливание любого гостя из зала!</li>
         </ul>
-        <a class="btn btn-gold" href="https://wa.me/79298338488" target="_blank" rel="noopener">Написать в WhatsApp</a>
+        <a class="btn btn-gold" href="https://wa.me/79298338488?text=Здравствуйте!%20Интересует%20средний%20формат%20шоу" target="_blank" rel="noopener">Написать в WhatsApp</a>
       </article>
 
       <article class="fcard reveal">
@@ -477,7 +477,7 @@
           <li>🌀 Иллюзион «Телепорт»</li>
           <li>❄️ Снежный шторм</li>
         </ul>
-        <a class="btn btn-gold" href="https://wa.me/79298338488" target="_blank" rel="noopener">Написать в WhatsApp</a>
+        <a class="btn btn-gold" href="https://wa.me/79298338488?text=Здравствуйте!%20Интересует%20крупный%20формат%20шоу" target="_blank" rel="noopener">Написать в WhatsApp</a>
       </article>
 
       <article class="fcard reveal">
@@ -505,7 +505,7 @@
           <li>Иллюзион «Левитация именинника/цы»</li>
           <li>Распиливание зрителя (от 10 лет!)</li>
         </ul>
-        <a class="btn btn-gold" href="https://wa.me/79298338488" target="_blank" rel="noopener">Написать в WhatsApp</a>
+        <a class="btn btn-gold" href="https://wa.me/79298338488?text=Здравствуйте!%20Интересует%20детская%20программа" target="_blank" rel="noopener">Написать в WhatsApp</a>
       </article>
     </div>
   </div>
@@ -547,7 +547,7 @@
 </section>
 
 <!-- ===== 4. КАДРЫ С РЕАЛЬНЫХ ПРАЗДНИКОВ (ВИДЕО С ОБЛОЖКАМИ) ===== -->
-<!-- Обложки лежат в папке img (1.webp … 6.webp). Вместо ССЫЛКА_НА_ВИДЕО_№ — ссылки на ролики -->
+<!-- Обложки лежат в папке img (1.webp … 6.webp), ссылки на ролики — VK -->
 <section id="video">
   <div class="beams" aria-hidden="true"></div>
   <div class="wrap">
@@ -564,9 +564,9 @@
         <figcaption>Крупный формат</figcaption>
       </a>
       <a class="vcard reveal" href="https://vk.ru/wall177719129_457" target="_blank" rel="noopener">
-        <img src="img/2.webp" alt="Крупный формат2" onerror="this.style.display='none'">
+        <img src="img/2.webp" alt="Крупный формат 2" onerror="this.style.display='none'">
         <div class="play"></div>
-        <figcaption>Крупный формат2</figcaption>
+        <figcaption>Крупный формат 2</figcaption>
       </a>
       <a class="vcard reveal" href="https://vk.ru/wall177719129_463" target="_blank" rel="noopener">
         <img src="img/3.webp" alt="Корпоратив" onerror="this.style.display='none'">
@@ -584,9 +584,9 @@
         <figcaption>Средний формат</figcaption>
       </a>
       <a class="vcard reveal" href="https://vk.ru/wall177719129_464" target="_blank" rel="noopener">
-        <img src="img/6.webp" alt="Детские Праздники" onerror="this.style.display='none'">
+        <img src="img/6.webp" alt="Детские праздники" onerror="this.style.display='none'">
         <div class="play"></div>
-        <figcaption>Детские Праздники</figcaption>
+        <figcaption>Детские праздники</figcaption>
       </a>
     </div>
 
@@ -601,7 +601,7 @@
   <div class="fog" aria-hidden="true"></div>
   <div class="wrap">
     <div class="sec-head reveal">
-      <h2>Отзывы</span></h2>
+      <h2>Отзывы <span>заказчиков</span></h2>
       <div class="line"></div>
       <p>Реальные отзывы с мероприятий — с Авито и личных переписок</p>
     </div>
@@ -648,7 +648,7 @@
 
 <footer>
   <div class="wrap">
-    <p><strong>Александр Гранд</strong> · фокусник-иллюзионист · Краснодар и край</p>
+    <p><strong>Александр Гранд</strong> · фокусник-иллюзионист · Краснодар и край · 2026</p>
     <p><a href="https://vk.ru/alexandr_grand" target="_blank" rel="noopener">vk.ru/alexandr_grand</a></p>
   </div>
 </footer>
