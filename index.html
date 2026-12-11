@@ -61,9 +61,35 @@
       padding: 120px 0 80px;
       position: relative;
       z-index: 1;
-      /* Страховка №1: CSS-фон. Фото покажется, даже если тег img не сработает */
       background: url('hero-desktop.jpg') no-repeat center top / cover;
     }
+    
+    /* Фиксированная плашка сверху */
+    .top-kicker {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      padding: 12px 0;
+      text-align: center;
+      background: rgba(11, 11, 18, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(212,175,55,.2);
+    }
+    .top-kicker .kicker {
+      font-size: 12px;
+      letter-spacing: .35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid var(--line);
+      padding: 6px 16px;
+      border-radius: 999px;
+      text-shadow: 0 0 10px rgba(212,175,55,.4);
+      margin: 0;
+      display: inline-block;
+    }
+
     .hero-bg { position: absolute; inset: 0; z-index: 0; }
     .hero-bg img {
       width: 100%; height: 100%;
@@ -79,13 +105,11 @@
 
     .hero .wrap { position: relative; z-index: 3; text-align: center; }
 
-    .kicker {
-      display: inline-block;
-      font-size: 13px; letter-spacing: .35em; text-transform: uppercase;
-      color: var(--gold); border: 1px solid var(--line);
-      padding: 8px 20px; border-radius: 999px;
-      margin-bottom: 28px;
-      text-shadow: 0 0 12px rgba(212,175,55,.5);
+    /* Контент героя (заголовок и кнопки) */
+    .hero-content {
+      /* Отступ сверху, чтобы контент не наезжал на фиксированную плашку */
+      padding-top: 80px; 
+      margin-bottom: 40px;
     }
 
     .hero h1 {
@@ -294,12 +318,18 @@
       .formats { grid-template-columns: 1fr; }
       .vgrid { grid-template-columns: 1fr; }
 
-      /* герой: контент прижат к верху, чтобы открыть лицо артиста */
-      .hero { align-items: flex-start; padding-top: 60px; background: url('hero-mobile.jpg') no-repeat center top / cover; }
+      /* Герой: контент прижат к верху, но с отступом под плашку */
+      .hero { 
+        align-items: flex-start; 
+        padding-top: 120px; /* Увеличил отступ, чтобы учесть высоту плашки + запас */
+        padding-bottom: 40px;
+        background: url('hero-mobile.jpg') no-repeat center top / cover; 
+      }
+      
       .hero h1 { font-size: clamp(28px, 8vw, 40px); }
       .hero .sub { margin-top: 14px; }
 
-      /* кнопки прижаты к самому низу блока героя */
+      /* Кнопки прижаты к самому низу блока героя */
       .hero .btn-row {
         position: absolute;
         bottom: 20px;
@@ -310,8 +340,9 @@
         gap: 12px;
         z-index: 10;
       }
+      .btn-gold, .btn-ghost { width: 100%; }
 
-      /* стрелка прокрутки не нужна — внизу кнопки */
+      /* Стрелка прокрутки не нужна — внизу кнопки */
       .scroll-hint { display: none; }
 
       .steps { grid-template-columns: 1fr; gap: 14px; }
@@ -326,6 +357,11 @@
       .rev { padding: 30px 20px; }
       .btn { width: 100%; }
       .btn-row { flex-direction: column; align-items: stretch; }
+      
+      /* Скрываем фиксированную плашку на очень маленьких экранах, если мешает, 
+         но лучше оставить, так как она компактная */
+      .top-kicker { padding: 8px 0; }
+      .top-kicker .kicker { padding: 4px 12px; font-size: 10px; }
     }
   </style>
 </head>
@@ -333,6 +369,11 @@
 
 <!-- ===== 1. ПЕРВЫЙ ЭКРАН ===== -->
 <header class="hero" id="top">
+  <!-- Фиксированная плашка сверху -->
+  <div class="top-kicker">
+    <span class="kicker">Иллюзионное шоу · Краснодар и край</span>
+  </div>
+
   <div class="hero-bg">
     <picture>
       <source media="(max-width: 768px)" srcset="hero-mobile.jpg">
@@ -341,13 +382,16 @@
     </picture>
   </div>
   <div class="hero-overlay" aria-hidden="true"></div>
+  
   <div class="wrap">
-    <span class="kicker">Иллюзионное шоу · Краснодар и край</span>
-    <h1>Александр Гранд — магия, в которую верят!</h1>
-    <p class="sub">Свадьбы · Корпоративы · Детские праздники</p>
-    <div class="btn-row">
-      <a class="btn btn-gold" href="https://wa.me/79298338488?text=Здравствуйте!%20Хочу%20узнать%20свободные%20даты" target="_blank" rel="noopener">Узнать свободные даты</a>
-      <a class="btn btn-ghost" href="https://max.ru/u/f9LHodD0cOL1PSbwYiwrNb6st-1SlqnVpROxo1EkTv89G2EOQGB6jh9xgpo" target="_blank" rel="noopener">Написать в MAX</a>
+    <!-- Контент героя (заголовок, кнопки) -->
+    <div class="hero-content">
+      <h1>Александр Гранд — магия, в которую верят!</h1>
+      <p class="sub">Свадьбы · Корпоративы · Детские праздники</p>
+      <div class="btn-row">
+        <a class="btn btn-gold" href="https://wa.me/79298338488?text=Здравствуйте!%20Хочу%20узнать%20свободные%20даты" target="_blank" rel="noopener">Узнать свободные даты</a>
+        <a class="btn btn-ghost" href="https://max.ru/u/f9LHodD0cOL1PSbwYiwrNb6st-1SlqnVpROxo1EkTv89G2EOQGB6jh9xgpo" target="_blank" rel="noopener">Написать в MAX</a>
+      </div>
     </div>
   </div>
   <a class="scroll-hint" href="#formats" aria-label="Листайте вниз">⌄</a>
@@ -638,7 +682,7 @@
 
     function updateCarousel() {
       nav.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('on', i === current));
-      track.style.transform = `translateX(-${current * 100}%)`;
+      track.style.transform = `translateX(-\${current * 100}%)`;
     }
 
     function restartAuto() {
