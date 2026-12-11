@@ -11,7 +11,7 @@
       --bg: #0B0B12;
       --bg-2: #12121d;
       --gold: #D4AF37;
-      --gold-light: #FFD700;
+      --gold-bright: #f2dd9a;
       --violet: #7B5CFF;
       --text: #EFEAF6;
       --muted: #9a94ad;
@@ -61,9 +61,8 @@
       padding: 120px 0 80px;
       position: relative;
       z-index: 1;
-      background:
-        radial-gradient(ellipse 60% 45% at 50% -5%, rgba(123,92,255,.30), transparent 60%),
-        linear-gradient(180deg, #0B0B12 0%, #151224 55%, #0B0B12 100%);
+      /* Страховка №1: CSS-фон. Фото покажется, даже если тег img не сработает */
+      background: url('hero-desktop.jpg') no-repeat center top / cover;
     }
     .hero-bg { position: absolute; inset: 0; z-index: 0; }
     .hero-bg img {
@@ -72,9 +71,10 @@
       object-position: center top;
       display: block;
     }
+    /* Шторка стала заметно светлее, чтобы фото было видно */
     .hero-overlay {
       position: absolute; inset: 0;
-      background: linear-gradient(180deg, rgba(11,11,18,.2) 0%, rgba(11,11,18,.45) 55%, var(--bg) 100%);
+      background: linear-gradient(180deg, rgba(11,11,18,.15) 0%, rgba(11,11,18,.35) 55%, var(--bg) 100%);
       z-index: 1;
     }
 
@@ -93,13 +93,14 @@
       font-size: clamp(34px, 6.2vw, 68px);
       line-height: 1.12;
       text-transform: uppercase;
-      color: var(--gold-light);
-      text-shadow: 0 0 24px rgba(212,175,55,.55);
+      color: var(--gold);
+      text-shadow: 0 2px 18px rgba(11,11,18,.8), 0 0 24px rgba(212,175,55,.35);
       max-width: 900px; margin: 0 auto;
     }
     .hero .sub {
-      margin-top: 22px; font-size: clamp(15px, 2vw, 19px); color: #d9d2ea;
+      margin-top: 22px; font-size: clamp(15px, 2vw, 19px); color: #fff;
       letter-spacing: .06em;
+      text-shadow: 0 1px 10px rgba(11,11,18,.8);
     }
 
     .btn-row { margin-top: 40px; display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
@@ -111,16 +112,16 @@
       text-decoration: none; cursor: pointer; border: 1px solid transparent;
       transition: transform .2s, box-shadow .3s, background .3s;
     }
-    .btn-solid {
-      color: #14121c; background: linear-gradient(120deg, var(--gold), #f2dd9a);
+    .btn-gold {
+      color: #14121c; background: linear-gradient(120deg, var(--gold), var(--gold-bright));
       box-shadow: 0 10px 30px rgba(212,175,55,.35);
       font-weight: bold;
     }
-    .btn-solid:hover { transform: translateY(-3px); box-shadow: 0 16px 40px rgba(212,175,55,.55); }
-    .btn-ghost { color: var(--gold); border-color: var(--line); background: rgba(212,175,55,.06); }
+    .btn-gold:hover { transform: translateY(-3px); box-shadow: 0 16px 40px rgba(212,175,55,.55); }
+    .btn-ghost {
+      color: var(--gold); border-color: var(--line); background: rgba(212,175,55,.06);
+    }
     .btn-ghost:hover { border-color: var(--gold); background: rgba(212,175,55,.15); transform: translateY(-3px); }
-    .btn-mess { color: #14121c; background: linear-gradient(120deg, var(--gold), #f2dd9a); font-weight: bold; box-shadow: 0 8px 24px rgba(212,175,55,.3); }
-    .btn-mess:hover { transform: translateY(-3px); }
 
     .scroll-hint {
       position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%);
@@ -133,8 +134,8 @@
     .sec-head { text-align: center; margin-bottom: 54px; position: relative; z-index: 1; }
     .sec-head h2 {
       font-size: clamp(26px, 4vw, 40px); text-transform: uppercase;
-      color: var(--gold-light);
-      text-shadow: 0 0 18px rgba(212,175,55,.4);
+      color: var(--gold);
+      text-shadow: 0 0 18px rgba(212,175,55,.35);
     }
     .sec-head h2 span { color: #fff; }
     .sec-head .line {
@@ -144,9 +145,7 @@
     .sec-head p { color: var(--muted); margin-top: 14px; }
 
     /* форматы — 4 колонки */
-    .formats {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
-    }
+    .formats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
     .fcard {
       background: var(--card);
       border: 1px solid rgba(212,175,55,.2);
@@ -159,36 +158,30 @@
       font-size: 11px; letter-spacing: .25em; text-transform: uppercase;
       color: var(--gold); margin-bottom: 12px; display: block;
     }
-    .fcard h3 { font-size: 22px; margin: 0 0 16px; color: var(--gold-light); }
-    .fcard ul { list-style: none; margin-top: 0; padding-left: 0; }
+    .fcard h3 { font-size: 22px; margin: 0 0 16px; color: var(--gold); }
+    .fcard ul { list-style: none; padding-left: 0; }
     .fcard li { padding: 8px 0; color: #dcd6e8; font-size: 14px; border-bottom: 1px solid rgba(255,255,255,.05); }
     .fcard li:last-child { border-bottom: none; }
     .fcard .btn { width: 100%; margin-top: auto; padding: 14px; font-size: 15px; }
 
     /* ---------- инфографика «как заказать шоу» ---------- */
-    .steps {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px;
-      position: relative; z-index: 1;
-    }
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; position: relative; z-index: 1; }
     .steps::before {
       content: ''; position: absolute;
       top: 52px; left: 12%; right: 12%; height: 2px;
       background: linear-gradient(90deg, transparent, var(--gold), var(--violet), var(--gold), transparent);
-      opacity: .45;
-      z-index: 0;
+      opacity: .45; z-index: 0;
     }
     .step {
       background: var(--card); border: 1px solid rgba(255,255,255,.08);
       border-radius: 16px; padding: 28px 22px; text-align: center;
-      transition: transform .3s, border-color .3s;
-      position: relative;
+      transition: transform .3s, border-color .3s; position: relative;
     }
     .step:hover { transform: translateY(-6px); border-color: var(--line); }
     .step .num {
       width: 64px; height: 64px; margin: 0 auto 16px; border-radius: 50%;
       display: flex; align-items: center; justify-content: center;
-      font-size: 26px;
-      background: var(--bg-2);
+      font-size: 26px; background: var(--bg-2);
       border: 1px solid var(--line);
       box-shadow: 0 0 26px rgba(212,175,55,.22);
       position: relative; z-index: 1;
@@ -251,8 +244,10 @@
     }
     .rev .who span { font-size: 14px; color: var(--muted); }
     .car-nav { display: flex; justify-content: center; gap: 10px; margin-top: 24px; }
-    .dot { width: 9px; height: 9px; border-radius: 50%; border: none; cursor: pointer;
-           background: rgba(255,255,255,.2); transition: background .3s, transform .3s; }
+    .dot {
+      width: 9px; height: 9px; border-radius: 50%; border: none; cursor: pointer;
+      background: rgba(255,255,255,.2); transition: background .3s, transform .3s;
+    }
     .dot.on { background: var(--gold); transform: scale(1.25); }
 
     /* финальный экран */
@@ -267,16 +262,16 @@
     }
     .cta h2 {
       font-size: clamp(26px, 4.5vw, 44px); text-transform: uppercase; margin-top: 14px;
-      color: var(--gold-light);
-      text-shadow: 0 0 18px rgba(212,175,55,.4);
+      color: var(--gold);
+      text-shadow: 0 0 18px rgba(212,175,55,.35);
     }
     .phone {
       display: inline-block; margin-top: 22px;
       font-size: clamp(26px, 5vw, 44px); letter-spacing: .04em;
-      color: var(--gold-light); text-decoration: none;
+      color: var(--gold); text-decoration: none;
       text-shadow: 0 0 24px rgba(212,175,55,.5);
     }
-    .phone:hover { color: #fff; }
+    .phone:hover { color: var(--gold-bright); }
     .mess-row { margin-top: 20px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
 
     footer {
@@ -298,10 +293,8 @@
     }
     .float-wa:hover { transform: scale(1.1); }
 
-    /* связь после каждой секции */
     .mid-cta { text-align: center; margin-top: 44px; }
 
-    /* появление при скролле */
     .reveal { opacity: 0; transform: translateY(34px); transition: opacity .8s ease, transform .8s ease; }
     .reveal.on { opacity: 1; transform: none; }
 
@@ -314,16 +307,10 @@
       .formats { grid-template-columns: 1fr; }
       .vgrid { grid-template-columns: 1fr; }
 
-      /* герой: контент прижат к верху, плашка выше головы */
-      .hero {
-        align-items: flex-start;
-        padding-top: 60px;
-      }
-      .hero .wrap { padding-top: 0; }
+      .hero { align-items: flex-start; padding-top: 60px; background: url('hero-mobile.jpg') no-repeat center top / cover; }
       .hero h1 { font-size: clamp(28px, 8vw, 40px); }
       .hero .sub { margin-top: 14px; }
 
-      /* инфографика: вертикальный путь */
       .steps { grid-template-columns: 1fr; gap: 14px; }
       .steps::before {
         left: 32px; top: 20px; bottom: 20px; right: auto;
@@ -346,7 +333,8 @@
   <div class="hero-bg">
     <picture>
       <source media="(max-width: 768px)" srcset="hero-mobile.jpg">
-      <img src="hero-desktop.jpg" alt="Иллюзионист Александр Гранд на сцене под прожектором — фокусник Краснодар">
+      <img src="hero-desktop.jpg" alt="Иллюзионист Александр Гранд на сцене под прожектором — фокусник Краснодар"
+           onerror="this.style.display='none'">
     </picture>
   </div>
   <div class="hero-overlay" aria-hidden="true"></div>
@@ -355,7 +343,7 @@
     <h1>Александр Гранд — магия, в которую верят!</h1>
     <p class="sub">Свадьбы · Корпоративы · Детские праздники</p>
     <div class="btn-row">
-      <a class="btn btn-solid" href="https://wa.me/79298338488?text=Здравствуйте!%20Хочу%20узнать%20свободные%20даты" target="_blank" rel="noopener">Узнать свободные даты</a>
+      <a class="btn btn-gold" href="https://wa.me/79298338488?text=Здравствуйте!%20Хочу%20узнать%20свободные%20даты" target="_blank" rel="noopener">Узнать свободные даты</a>
       <a class="btn btn-ghost" href="#formats">Смотреть форматы</a>
     </div>
   </div>
@@ -373,7 +361,6 @@
     </div>
 
     <div class="formats">
-      <!-- Колонка 1: Welcome -->
       <article class="fcard reveal">
         <span class="tag">Welcome-зона</span>
         <h3>Welcome · 30 минут</h3>
@@ -383,10 +370,9 @@
           <li>Карточные трюки и ментализм</li>
           <li>Волшебная атмосфера с первой минуты</li>
         </ul>
-        <a class="btn btn-ghost" href="https://wa.me/79298338488" target="_blank" rel="noopener">Обсудить Welcome</a>
+        <a class="btn btn-gold" href="https://wa.me/79298338488" target="_blank" rel="noopener">Написать в WhatsApp</a>
       </article>
 
-      <!-- Колонка 2: Средний формат -->
       <article class="fcard reveal">
         <span class="tag">Средний формат</span>
         <h3>до 50 гостей · 25 минут</h3>
@@ -401,10 +387,9 @@
           <li>⚡ Освобождение Фокусника от веревок</li>
           <li>🪚 Распиливание любого гостя из зала!</li>
         </ul>
-        <a class="btn btn-ghost" href="https://wa.me/79298338488" target="_blank" rel="noopener">Обсудить программу</a>
+        <a class="btn btn-gold" href="https://wa.me/79298338488" target="_blank" rel="noopener">Написать в WhatsApp</a>
       </article>
 
-      <!-- Колонка 3: Крупный формат -->
       <article class="fcard reveal">
         <span class="tag">Крупный формат</span>
         <h3>от 50 гостей · 40 минут</h3>
@@ -425,10 +410,9 @@
           <li>🌀 Иллюзион «Телепорт»</li>
           <li>❄️ Снежный шторм</li>
         </ul>
-        <a class="btn btn-ghost" href="https://wa.me/79298338488" target="_blank" rel="noopener">Обсудить масштаб</a>
+        <a class="btn btn-gold" href="https://wa.me/79298338488" target="_blank" rel="noopener">Написать в WhatsApp</a>
       </article>
 
-      <!-- Колонка 4: Детские программы -->
       <article class="fcard reveal">
         <span class="tag">Детские программы</span>
         <h3>от 25 до 60 минут</h3>
@@ -454,7 +438,7 @@
           <li>Иллюзион «Левитация именинника/цы»</li>
           <li>Распиливание зрителя (от 10 лет!)</li>
         </ul>
-        <a class="btn btn-mess" href="https://wa.me/79298338488" target="_blank" rel="noopener">Написать в WhatsApp</a>
+        <a class="btn btn-gold" href="https://wa.me/79298338488" target="_blank" rel="noopener">Написать в WhatsApp</a>
       </article>
     </div>
   </div>
@@ -490,12 +474,12 @@
       </div>
     </div>
     <div class="mid-cta reveal">
-      <a class="btn btn-mess" href="https://wa.me/79298338488" target="_blank" rel="noopener">Написать в WhatsApp</a>
+      <a class="btn btn-gold" href="https://wa.me/79298338488" target="_blank" rel="noopener">Написать в WhatsApp</a>
     </div>
   </div>
 </section>
 
-<!-- ===== 4. ВИДЕО С ПРАЗДНИКОВ (6 карточек) ===== -->
+<!-- ===== 4. ВИДЕО С ПРАЗДНИКОВ ===== -->
 <section id="video">
   <div class="beams" aria-hidden="true"></div>
   <div class="wrap">
@@ -507,50 +491,33 @@
 
     <div class="vgrid">
       <div class="vcard reveal">
+        <video poster="video1-poster.jpg" playsinline muted loop><source src="video1.mp4" type="video/mp4"></video>
         <div class="play"></div>
-        <video poster="video1-poster.jpg" playsinline muted loop>
-          <source src="video1.mp4" type="video/mp4">
-        </video>
         <figcaption>Свадьба — левитация</figcaption>
       </div>
-
       <div class="vcard reveal">
+        <video poster="video2-poster.jpg" playsinline muted loop><source src="video2.mp4" type="video/mp4"></video>
         <div class="play"></div>
-        <video poster="video2-poster.jpg" playsinline muted loop>
-          <source src="video2.mp4" type="video/mp4">
-        </video>
         <figcaption>День рождения — фокусы с исчезновением</figcaption>
       </div>
-
       <div class="vcard reveal">
+        <video poster="video3-poster.jpg" playsinline muted loop><source src="video3.mp4" type="video/mp4"></video>
         <div class="play"></div>
-        <video poster="video3-poster.jpg" playsinline muted loop>
-          <source src="video3.mp4" type="video/mp4">
-        </video>
         <figcaption>Корпоратив — чтение мыслей</figcaption>
       </div>
-
       <div class="vcard reveal">
+        <video poster="video4-poster.jpg" playsinline muted loop><source src="video4.mp4" type="video/mp4"></video>
         <div class="play"></div>
-        <video poster="video4-poster.jpg" playsinline muted loop>
-          <source src="video4.mp4" type="video/mp4">
-        </video>
         <figcaption>Детский праздник — кролик и платки</figcaption>
       </div>
-
       <div class="vcard reveal">
+        <video poster="video5-poster.jpg" playsinline muted loop><source src="video5.mp4" type="video/mp4"></video>
         <div class="play"></div>
-        <video poster="video5-poster.jpg" playsinline muted loop>
-          <source src="video5.mp4" type="video/mp4">
-        </video>
         <figcaption>Юбилей — иллюзион с ассистенткой</figcaption>
       </div>
-
       <div class="vcard reveal">
+        <video poster="video6-poster.jpg" playsinline muted loop><source src="video6.mp4" type="video/mp4"></video>
         <div class="play"></div>
-        <video poster="video6-poster.jpg" playsinline muted loop>
-          <source src="video6.mp4" type="video/mp4">
-        </video>
         <figcaption>Закрытое мероприятие — побег из цепей</figcaption>
       </div>
     </div>
@@ -561,12 +528,12 @@
   </div>
 </section>
 
-<!-- ===== 5. ОТЗЫВЫ (6 карточек) ===== -->
+<!-- ===== 5. ОТЗЫВЫ ===== -->
 <section id="reviews">
   <div class="fog" aria-hidden="true"></div>
   <div class="wrap">
     <div class="sec-head reveal">
-      <h2>Что говорят <span>гости и заказчики</span></h2>
+      <h2>Отзывы <span>заказчиков</span></h2>
       <div class="line"></div>
       <p>Реальные отзывы с мероприятий</p>
     </div>
@@ -578,31 +545,26 @@
           <blockquote>«Александр сделал наш юбилей по-настоящему волшебным. Гости до сих пор спрашивают, как он это делает. Особенно запомнился момент с левитацией — казалось, что это кино!»</blockquote>
           <div class="who"><div class="ava">Е</div><span>Елена, юбилей 50 лет</span></div>
         </div>
-
         <div class="rev">
           <div class="stars">★★★★★</div>
           <blockquote>«Заказывали шоу на свадьбу. Александр не просто показывал фокусы, а вовлекал гостей, шутил, создавал атмосферу. Все были в восторге, а видео с фокусами разлетелись по сторис за 10 минут».</blockquote>
           <div class="who"><div class="ava">А</div><span>Анна и Максим, свадьба</span></div>
         </div>
-
         <div class="rev">
           <div class="stars">★★★★★</div>
           <blockquote>«Детский день рождения прошёл на одном дыхании. Дети не отвлекались ни на торт, ни на игры — все смотрели на фокусника. Спасибо за праздник, который запомнится надолго!»</blockquote>
           <div class="who"><div class="ava">О</div><span>Ольга, день рождения сына</span></div>
         </div>
-
         <div class="rev">
           <div class="stars">★★★★★</div>
           <blockquote>«Корпоратив получился на уровне голливудского шоу. Особенно впечатлил трюк с распиливанием — напряжение в зале было невероятным, а потом все аплодировали стоя!»</blockquote>
           <div class="who"><div class="ava">И</div><span>Игорь, корпоратив компании</span></div>
         </div>
-
         <div class="rev">
           <div class="stars">★★★★★</div>
           <blockquote>«Очень профессиональный подход: заранее приехал, посмотрел площадку, всё продумал. Шоу прошло идеально, без заминок. Однозначно рекомендую!»</blockquote>
           <div class="who"><div class="ava">С</div><span>Светлана, свадьба дочери</span></div>
         </div>
-
         <div class="rev">
           <div class="stars">★★★★★</div>
           <blockquote>«Фокус с разбиванием телефона — это было смело! Все ахнули, а потом смеялись до слёз. Александр умеет держать внимание зала от начала до конца».</blockquote>
@@ -610,6 +572,10 @@
         </div>
       </div>
       <div class="car-nav" id="carNav"></div>
+    </div>
+
+    <div class="mid-cta reveal">
+      <a class="btn btn-gold" href="https://www.avito.ru/user/15039dae69730ded01c08894c9e3ba58/profile?src=sharing" target="_blank" rel="noopener">Больше отзывов</a>
     </div>
   </div>
 </section>
@@ -621,7 +587,7 @@
     <h2 class="reveal">Сделаем ваш праздник незабываемым</h2>
     <a class="phone reveal" href="tel:+79298338488">8 929 833-84-88</a>
     <div class="mess-row reveal">
-      <a class="btn btn-mess" href="https://wa.me/79298338488" target="_blank" rel="noopener">Написать в WhatsApp</a>
+      <a class="btn btn-gold" href="https://wa.me/79298338488" target="_blank" rel="noopener">Написать в WhatsApp</a>
       <a class="btn btn-ghost" href="https://vk.ru/alexandr_grand" target="_blank" rel="noopener">Мы в VK</a>
     </div>
   </div>
@@ -646,7 +612,6 @@
       }
     });
   }, { threshold: 0.1 });
-
   document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
   // Карусель отзывов
@@ -657,36 +622,32 @@
     let current = 0;
     let timer;
 
-    if (items.length > 1) {
-      items.forEach((_, index) => {
-        const dot = document.createElement('button');
-        dot.classList.add('dot');
-        if (index === 0) dot.classList.add('on');
-        dot.setAttribute('aria-label', 'Отзыв ' + (index + 1));
-        dot.addEventListener('click', () => {
-          current = index;
-          updateCarousel();
-          restartAuto();
-        });
-        nav.appendChild(dot);
+    items.forEach((_, index) => {
+      const dot = document.createElement('button');
+      dot.classList.add('dot');
+      if (index === 0) dot.classList.add('on');
+      dot.setAttribute('aria-label', 'Отзыв ' + (index + 1));
+      dot.addEventListener('click', () => {
+        current = index;
+        updateCarousel();
+        restartAuto();
       });
+      nav.appendChild(dot);
+    });
 
-      function updateCarousel() {
-        const dots = nav.querySelectorAll('.dot');
-        dots.forEach(d => d.classList.remove('on'));
-        dots[current].classList.add('on');
-        track.style.transform = `translateX(-${current * 100}%)`;
-      }
-
-      function restartAuto() {
-        clearInterval(timer);
-        timer = setInterval(() => {
-          current = (current + 1) % items.length;
-          updateCarousel();
-        }, 6000);
-      }
-      restartAuto();
+    function updateCarousel() {
+      nav.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('on', i === current));
+      track.style.transform = `translateX(-${current * 100}%)`;
     }
+
+    function restartAuto() {
+      clearInterval(timer);
+      timer = setInterval(() => {
+        current = (current + 1) % items.length;
+        updateCarousel();
+      }, 6000);
+    }
+    restartAuto();
   });
 </script>
 </body>
