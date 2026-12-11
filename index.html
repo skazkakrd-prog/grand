@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Александр Гранд — Иллюзионист в Краснодаре и крае</title>
+  <title>Александр Гранд — Иллюзионист в Краснодаре и крае | Шоу для свадьбы и корпоратива</title>
+  <meta name="description" content="Иллюзионист Александр Гранд. Welcome-зона, взрослые и детские шоу. Левитация, гипноз, распиливание. Краснодар и юг России.">
+
   <style>
     :root {
       --bg: #0B0B12;
@@ -59,9 +61,10 @@
       padding: 120px 0 80px;
       position: relative;
       z-index: 1;
+      /* Страховка №1: CSS-фон. Фото покажется, даже если тег img не сработает */
       background: url('hero-desktop.jpg') no-repeat center top / cover;
     }
-    
+
     /* Фиксированная плашка сверху */
     .top-kicker {
       position: fixed;
@@ -103,10 +106,9 @@
 
     .hero .wrap { position: relative; z-index: 3; text-align: center; }
 
-    /* Контент героя */
+    /* Контент героя: заголовок и подзаголовок */
     .hero-content {
-      /* На десктопе контент по центру */
-      padding-top: 80px; 
+      padding-top: 80px;
       margin-bottom: 40px;
     }
 
@@ -316,38 +318,54 @@
       .formats { grid-template-columns: 1fr; }
       .vgrid { grid-template-columns: 1fr; }
 
-      /* Герой: контент прижат к верху, но с отступом под плашку */
-      .hero { 
-        align-items: flex-start; 
-        padding-top: 120px; /* Увеличил отступ, чтобы учесть высоту плашки + запас */
-        padding-bottom: 40px;
-        background: url('hero-mobile.jpg') no-repeat center top / cover; 
-      }
-      
-      .hero h1 { 
-        font-size: clamp(28px, 8vw, 40px); 
-        /* Центрируем заголовок, но оставляем ему место */
-        position: relative; 
-        top: 20vh; /* Сдвигаем вниз примерно на 20% высоты экрана */
-      }
-      .hero .sub { 
-        margin-top: 14px; 
-        position: relative;
-        top: 20vh; /* Синхронизируем с заголовком */
+      /* Герой: вертикальная колонка на всю высоту экрана */
+      .hero {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 100px 0 0; /* место под фиксированную плашку сверху, низ не ограничиваем */
+        background: url('hero-mobile.jpg') no-repeat center top / cover;
       }
 
-      /* Кнопки прижаты к самому низу блока героя */
+      /* Контейнер тянется до самого низа первого экрана */
+      .hero .wrap {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        padding-bottom: 24px;
+      }
+
+      /* Зона текста: занимает всё место над кнопками,
+         контент центрируется, а padding-top смещает его чуть ниже середины */
+      .hero-content {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding-top: 12vh;
+        margin-bottom: 0;
+      }
+
+      .hero h1 {
+        font-size: clamp(28px, 8vw, 40px);
+        position: static;
+        top: auto;
+      }
+      .hero .sub {
+        margin-top: 14px;
+        font-size: 14px;
+        position: static;
+        top: auto;
+      }
+
+      /* Кнопки: обычный поток, сразу после зоны текста — у нижнего края блока */
       .hero .btn-row {
-        position: absolute;
-        bottom: 20px;
-        left: 50%;
-        transform: translateX(-50%);
-        width: 90%;
+        position: static;
+        margin-top: 0;
+        width: 100%;
         flex-direction: column;
         gap: 12px;
-        z-index: 10;
       }
-      .btn-gold, .btn-ghost { width: 100%; }
+      .hero .btn-row .btn { width: 100%; }
 
       /* Стрелка прокрутки не нужна — внизу кнопки */
       .scroll-hint { display: none; }
@@ -364,9 +382,8 @@
       .rev { padding: 30px 20px; }
       .btn { width: 100%; }
       .btn-row { flex-direction: column; align-items: stretch; }
-      
-      /* Скрываем фиксированную плашку на очень маленьких экранах, если мешает, 
-         но лучше оставить, так как она компактная */
+
+      /* Компактная фиксированная плашка */
       .top-kicker { padding: 8px 0; }
       .top-kicker .kicker { padding: 4px 12px; font-size: 10px; }
     }
@@ -389,16 +406,18 @@
     </picture>
   </div>
   <div class="hero-overlay" aria-hidden="true"></div>
-  
+
   <div class="wrap">
-    <!-- Контент героя (заголовок, кнопки) -->
+    <!-- Текст (на мобильном — чуть ниже середины экрана) -->
     <div class="hero-content">
       <h1>Александр Гранд — магия, в которую верят!</h1>
       <p class="sub">Свадьбы · Корпоративы · Детские праздники</p>
-      <div class="btn-row">
-        <a class="btn btn-gold" href="https://wa.me/79298338488?text=Здравствуйте!%20Хочу%20узнать%20свободные%20даты" target="_blank" rel="noopener">Узнать свободные даты</a>
-        <a class="btn btn-ghost" href="https://max.ru/u/f9LHodD0cOL1PSbwYiwrNb6st-1SlqnVpROxo1EkTv89G2EOQGB6jh9xgpo" target="_blank" rel="noopener">Написать в MAX</a>
-      </div>
+    </div>
+
+    <!-- Кнопки (на мобильном — у самого низа первого экрана) -->
+    <div class="btn-row">
+      <a class="btn btn-gold" href="https://wa.me/79298338488?text=Здравствуйте!%20Хочу%20узнать%20свободные%20даты" target="_blank" rel="noopener">Узнать свободные даты</a>
+      <a class="btn btn-ghost" href="https://max.ru/u/f9LHodD0cOL1PSbwYiwrNb6st-1SlqnVpROxo1EkTv89G2EOQGB6jh9xgpo" target="_blank" rel="noopener">Написать в MAX</a>
     </div>
   </div>
   <a class="scroll-hint" href="#formats" aria-label="Листайте вниз">⌄</a>
@@ -612,50 +631,94 @@
         <div class="rev">
           <div class="stars">★★★★★</div>
           <blockquote>«Корпоратив получился на уровне голливудского шоу. Особенно впечатлил трюк с распиливанием — напряжение в зале было невероятным, а потом все аплодировали стоя!»</blockquote>
-          <div class="who"><div class="ava">И</div><span>Иван, корпоратив</span></div>
+          <div class="who"><div class="ava">И</div><span>Игорь, корпоратив компании</span></div>
+        </div>
+        <div class="rev">
+          <div class="stars">★★★★★</div>
+          <blockquote>«Очень профессиональный подход: заранее приехал, посмотрел площадку, всё продумал. Шоу прошло идеально, без заминок. Однозначно рекомендую!»</blockquote>
+          <div class="who"><div class="ava">С</div><span>Светлана, свадьба дочери</span></div>
+        </div>
+        <div class="rev">
+          <div class="stars">★★★★★</div>
+          <blockquote>«Фокус с разбиванием телефона — это было смело! Все ахнули, а потом смеялись до слёз. Александр умеет держать внимание зала от начала до конца».</blockquote>
+          <div class="who"><div class="ava">Д</div><span>Дмитрий, день рождения</span></div>
         </div>
       </div>
+      <div class="car-nav" id="carNav"></div>
     </div>
-    
-    <div class="car-nav">
-      <button class="dot on"></button>
-      <button class="dot"></button>
-      <button class="dot"></button>
-      <button class="dot"></button>
+
+    <div class="mid-cta reveal">
+      <a class="btn btn-gold" href="https://www.avito.ru/user/15039dae69730ded01c08894c9e3ba58/profile?src=sharing" target="_blank" rel="noopener">Больше отзывов</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 6. ФИНАЛЬНЫЙ ЭКРАН ===== -->
+<section class="cta" id="book">
+  <div class="wrap">
+    <div class="sil reveal" aria-hidden="true">🎩</div>
+    <h2 class="reveal">Сделаем ваш праздник незабываемым</h2>
+    <a class="phone reveal" href="tel:+79298338488">8 929 833-84-88</a>
+    <div class="mess-row reveal">
+      <a class="btn btn-gold" href="https://wa.me/79298338488" target="_blank" rel="noopener">Написать в WhatsApp</a>
+      <a class="btn btn-ghost" href="https://max.ru/u/f9LHodD0cOL1PSbwYiwrNb6st-1SlqnVpROxo1EkTv89G2EOQGB6jh9xgpo" target="_blank" rel="noopener">Написать в MAX</a>
     </div>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <p>&copy; 2024 Александр Гранд. Иллюзионное шоу в Краснодаре и крае.</p>
-    <p style="margin-top: 8px; font-size: 12px; color: #666;">Сайт-визитка. Не является публичной офертой.</p>
+    <p><strong>Александр Гранд</strong> · фокусник-иллюзионист · Краснодар и край</p>
+    <p><a href="https://vk.ru/alexandr_grand" target="_blank" rel="noopener">vk.ru/alexandr_grand</a></p>
   </div>
 </footer>
 
 <script>
-  // Простой скрипт для карусели отзывов
+  // Появление блоков при скролле
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('on');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Карусель отзывов
   document.addEventListener('DOMContentLoaded', () => {
     const track = document.getElementById('revTrack');
-    const dots = document.querySelectorAll('.dot');
     const items = document.querySelectorAll('.rev');
-    const total = items.length;
+    const nav = document.getElementById('carNav');
     let current = 0;
+    let timer;
 
-    dots.forEach((dot, index) => {
+    items.forEach((_, index) => {
+      const dot = document.createElement('button');
+      dot.classList.add('dot');
+      if (index === 0) dot.classList.add('on');
+      dot.setAttribute('aria-label', 'Отзыв ' + (index + 1));
       dot.addEventListener('click', () => {
         current = index;
         updateCarousel();
+        restartAuto();
       });
+      nav.appendChild(dot);
     });
 
     function updateCarousel() {
-      const offset = -current * 100;
-      track.style.transform = `translateX(\${offset}%)`;
-      
-      dots.forEach(d => d.classList.remove('on'));
-      dots[current].classList.add('on');
+      nav.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('on', i === current));
+      track.style.transform = 'translateX(-' + (current * 100) + '%)';
     }
+
+    function restartAuto() {
+      clearInterval(timer);
+      timer = setInterval(() => {
+        current = (current + 1) % items.length;
+        updateCarousel();
+      }, 6000);
+    }
+    restartAuto();
   });
 </script>
 </body>
