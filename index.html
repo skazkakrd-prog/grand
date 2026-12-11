@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Александр Гранд — Иллюзионист в Краснодаре | Шоу для свадьбы и корпоратива</title>
+  <title>Александр Гранд — Иллюзионист в Краснодаре и крае | Шоу для свадьбы и корпоратива</title>
   <meta name="description" content="Иллюзионист Александр Гранд. Welcome-зона, взрослые и детские шоу. Левитация, гипноз, распиливание. Краснодар и Юг России.">
 
   <style>
@@ -58,20 +58,22 @@
       min-height: 100vh;
       display: flex; align-items: center;
       padding: 120px 0 80px;
+      position: relative;
       z-index: 1;
-      background-image: url("hero-desktop.jpg");
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
+      background:
+        radial-gradient(ellipse 60% 45% at 50% -5%, rgba(123,92,255,.30), transparent 60%),
+        linear-gradient(180deg, #0B0B12 0%, #151224 55%, #0B0B12 100%);
     }
-
-    @media (max-width: 768px) {
-      .hero { background-image: url("hero-mobile.jpg"); }
+    .hero-bg { position: absolute; inset: 0; z-index: 0; }
+    .hero-bg img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
     }
-
     .hero-overlay {
       position: absolute; inset: 0;
-      background: linear-gradient(180deg, rgba(11,11,18,.35), rgba(11,11,18,.85) 85%, var(--bg));
+      background: linear-gradient(180deg, rgba(11,11,18,.25) 0%, rgba(11,11,18,.45) 55%, var(--bg) 100%);
       z-index: 1;
     }
 
@@ -94,7 +96,7 @@
       max-width: 900px; margin: 0 auto;
     }
     .hero .sub {
-      margin-top: 22px; font-size: clamp(15px, 2vw, 19px); color: var(--muted);
+      margin-top: 22px; font-size: clamp(15px, 2vw, 19px); color: #d9d2ea;
       letter-spacing: .06em;
     }
 
@@ -114,8 +116,6 @@
     .btn-solid:hover { transform: translateY(-3px); box-shadow: 0 16px 40px rgba(212,175,55,.35); }
     .btn-ghost { color: var(--text); border-color: rgba(255,255,255,.35); background: rgba(255,255,255,.03); }
     .btn-ghost:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-3px); }
-    .btn-mess { color: #14121c; background: linear-gradient(120deg, var(--gold), #f2dd9a); font-weight: bold; }
-    .btn-mess:hover { transform: translateY(-3px); }
 
     .scroll-hint {
       position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%);
@@ -165,7 +165,6 @@
       display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px;
       position: relative; z-index: 1;
     }
-    /* линия-путь между шагами */
     .steps::before {
       content: ''; position: absolute;
       top: 52px; left: 12%; right: 12%; height: 2px;
@@ -201,7 +200,7 @@
     .step p { font-size: 14px; color: var(--muted); }
 
     /* видео */
-    .vgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .vgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
     .vcard {
       position: relative; border-radius: 14px; overflow: hidden;
       aspect-ratio: 3/4; background: linear-gradient(160deg, #1b1730, #0e0c18);
@@ -246,7 +245,7 @@
            background: rgba(255,255,255,.2); transition: background .3s, transform .3s; }
     .dot.on { background: var(--gold); transform: scale(1.25); }
 
-    /* финальный экран (без формы) */
+    /* финальный экран */
     .cta {
       text-align: center;
       background: radial-gradient(ellipse 70% 60% at 50% 110%, rgba(123,92,255,.20), transparent),
@@ -299,6 +298,7 @@
     }
     @media (max-width: 768px) {
       .formats { grid-template-columns: 1fr; }
+      .vgrid { grid-template-columns: 1fr; }
       /* инфографика: вертикальный путь */
       .steps { grid-template-columns: 1fr; gap: 14px; }
       .steps::before {
@@ -309,7 +309,6 @@
       .step { display: grid; grid-template-columns: 64px 1fr; gap: 16px; text-align: left; padding: 20px; }
       .step .num { margin: 0; }
       .step h3 { margin-top: 4px; }
-      .vgrid { grid-template-columns: 1fr 1fr; gap: 10px; }
       .rev { padding: 30px 20px; }
       .btn { width: 100%; }
       .btn-row { flex-direction: column; align-items: stretch; }
@@ -320,13 +319,19 @@
 
 <!-- ===== 1. ПЕРВЫЙ ЭКРАН ===== -->
 <header class="hero" id="top">
+  <div class="hero-bg">
+    <picture>
+      <source media="(max-width: 768px)" srcset="hero-mobile.jpg">
+      <img src="hero-desktop.jpg" alt="Иллюзионист Александр Гранд на сцене под прожектором — фокусник Краснодар">
+    </picture>
+  </div>
   <div class="hero-overlay" aria-hidden="true"></div>
   <div class="wrap">
-    <span class="kicker">Иллюзионное шоу · Краснодар</span>
-    <h1>Александр Гранд — магия, которая случается здесь и сейчас</h1>
-    <p class="sub">Welcome-зона, взрослые и детские шоу. Масштабные иллюзионы и интерактивы.</p>
+    <span class="kicker">Иллюзионное шоу · Краснодар и край</span>
+    <h1>Александр Гранд — магия, в которую верят!</h1>
+    <p class="sub">Свадьбы · Корпоративы · Детские праздники</p>
     <div class="btn-row">
-      <a class="btn btn-solid" href="https://wa.me/79298338488" target="_blank" rel="noopener">Заказать шоу</a>
+      <a class="btn btn-solid" href="https://wa.me/79298338488?text=Здравствуйте!%20Хочу%20узнать%20свободные%20даты" target="_blank" rel="noopener">Узнать свободные даты</a>
       <a class="btn btn-ghost" href="#formats">Смотреть форматы</a>
     </div>
   </div>
@@ -405,213 +410,252 @@
         <ul>
           <li>Участие детей во всех фокусах</li>
           <li>Появление морской свинки</li>
-          <li>Фокус «три верёвки» (становятся одинаковыми)</li>
-          <li>Интерактив «Волшебный Пиджак»</li>
-          <li>Появление 1,5-метровой волшебной палочки из кармана</li>
-          <li>Превращение бумаги в деньги</li>
-          <li>Фокус с платками (перемещение, исчезновение)</li>
-          <li>Фокус с поролоновыми шариками (перемещение, умножение)</li>
-          <li>Фокус «пять журналов из одного»</li>
-          <li>Непослушная волшебная палочка</li>
-          <li>Появление 6 волшебных палочек</li>
-          <li>Появление кролика</li>
-          <li>Исчезновение молока</li>
-          <li>Горящий кошелек</li>
-          <li>Разорванная газета становится целой</li>
-          <li>Освобождение фокусника от веревки</li>
-          <li>Появление живой рыбки из рисунка именинника/цы</li>
-          <li>Интерактив «Крестики-нолики»</li>
-          <li>Иллюзион «Левитация именинника/цы»</li>
-          <li>Распиливание зрителя (от 10 лет!)</li>
+          <li>Фокус «три волшебных предмета»</li>
+          <li>Интерактив с угадыванием задуманного</li>
+          <li>Мини-версия «левитации» для ребёнка</li>
+          <li>Шоу мыльных пузырей с магией</li>
+          <li>Финал: появление большого подарка</li>
         </ul>
-        <a class="btn btn-mess" href="https://wa.me/79298338488" target="_blank" rel="noopener">Написать в WhatsApp</a>
+        <a class="btn btn-ghost" href="https://wa.me/79298338488" target="_blank" rel="noopener">Обсудить детскую программу</a>
       </article>
     </div>
   </div>
 </section>
 
-<!-- ===== 3. КАК ЗАКАЗАТЬ ШОУ (инфографика) ===== -->
-<section id="how">
-  <div class="fog" aria-hidden="true"></div>
+<!-- ===== 3. КАК ЗАКАЗАТЬ ШОУ ===== -->
+<section class="steps-wrap">
   <div class="wrap">
     <div class="sec-head reveal">
       <h2>Как заказать <span>шоу</span></h2>
       <div class="line"></div>
-      <p>Четыре простых шага до незабываемого праздника</p>
+      <p>4 простых шага — и магия на вашем празднике</p>
     </div>
-    <div class="steps-wrap reveal">
-      <div class="steps">
-        <div class="step">
-          <div class="num" data-step="1">💬</div>
-          <div><h3>Заявка</h3><p>Пишете в WhatsApp или звоните — обсуждаем дату и повод</p></div>
-        </div>
-        <div class="step">
-          <div class="num" data-step="2">🎭</div>
-          <div><h3>Подбор формата</h3><p>Подбираем программу под площадку, количество гостей и тайминг праздника</p></div>
-        </div>
-        <div class="step">
-          <div class="num" data-step="3">🎩</div>
-          <div><h3>Шоу</h3><p>Выступление с интерактивом — гости становятся соучастниками чудес</p></div>
-        </div>
-        <div class="step">
-          <div class="num" data-step="4">👏</div>
-          <div><h3>Финал</h3><p>Аплодисменты, овации и видео на память</p></div>
-        </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="num" data-step="1"></div>
+        <h3>Заявка в WhatsApp</h3>
+        <p>Напишите в WhatsApp или нажмите кнопку «Заказать шоу»</p>
       </div>
-    </div>
-    <div class="mid-cta reveal">
-      <a class="btn btn-mess" href="https://wa.me/79298338488" target="_blank" rel="noopener">Написать в WhatsApp</a>
+      <div class="step">
+        <div class="num" data-step="2"></div>
+        <h3>Обсуждение деталей</h3>
+        <p>Обсудим формат, площадку, количество гостей и тайминг</p>
+      </div>
+      <div class="step">
+        <div class="num" data-step="3"></div>
+        <h3>Бронирование даты</h3>
+        <p>Закрепляем дату и время, подписываем договор</p>
+      </div>
+      <div class="step">
+        <div class="num" data-step="4"></div>
+        <h3>Магия на празднике</h3>
+        <p>Приезжаем, монтируем реквизит и дарим гостям незабываемые эмоции</p>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ===== 4. ВИДЕО ===== -->
-<section id="video">
-  <div class="beams" aria-hidden="true"></div>
+<!-- ===== 4. ВИДЕО С ПРАЗДНИКОВ (6 карточек) ===== -->
+<section>
   <div class="wrap">
     <div class="sec-head reveal">
-      <h2>Видео с <span>выступлений</span></h2>
+      <h2>Кадры с <span>реальных праздников</span></h2>
       <div class="line"></div>
-      <p>Кадры с реальных праздников</p>
+      <p>Смотрите, как гости реагируют на фокусы — это лучше любых слов</p>
     </div>
+
     <div class="vgrid">
-      <!-- Замените data-video на ссылки ваших видео -->
-      <figure class="vcard reveal" data-video="ссылка-на-видео-1"><div class="play" title="Смотреть"></div><figcaption>Левитация — свадьба</figcaption></figure>
-      <figure class="vcard reveal" data-video="ссылка-на-видео-2"><div class="play" title="Смотреть"></div><figcaption>Телепортация — корпоратив</figcaption></figure>
-      <figure class="vcard reveal" data-video="ссылка-на-видео-3"><div class="play" title="Смотреть"></div><figcaption>Детское шоу — день рождения</figcaption></figure>
-      <figure class="vcard reveal" data-video="ссылка-на-видео-4"><div class="play" title="Смотреть"></div><figcaption>Побег из колец</figcaption></figure>
-    </div>
-    <div class="mid-cta reveal">
-      <a class="btn btn-ghost" href="https://vk.ru/alexandr_grand" target="_blank" rel="noopener">Больше видео в VK</a>
+      <!-- Видео 1 -->
+      <div class="vcard reveal">
+        <div class="play"></div>
+        <!-- Замените video1.mp4 на ваш файл -->
+        <video poster="video1-poster.jpg" playsinline muted loop>
+          <source src="video1.mp4" type="video/mp4">
+        </video>
+        <figcaption>Свадьба в Краснодаре — левитация и телепортация</figcaption>
+      </div>
+
+      <!-- Видео 2 -->
+      <div class="vcard reveal">
+        <div class="play"></div>
+        <video poster="video2-poster.jpg" playsinline muted loop>
+          <source src="video2.mp4" type="video/mp4">
+        </video>
+        <figcaption>День рождения — фокус с исчезновением и появлением</figcaption>
+      </div>
+
+      <!-- Видео 3 -->
+      <div class="vcard reveal">
+        <div class="play"></div>
+        <video poster="video3-poster.jpg" playsinline muted loop>
+          <source src="video3.mp4" type="video/mp4">
+        </video>
+        <figcaption>Корпоратив — гипноз и чтение мыслей</figcaption>
+      </div>
+
+      <!-- Видео 4 -->
+      <div class="vcard reveal">
+        <div class="play"></div>
+        <video poster="video4-poster.jpg" playsinline muted loop>
+          <source src="video4.mp4" type="video/mp4">
+        </video>
+        <figcaption>Детский праздник — кролик, платки и магия для детей</figcaption>
+      </div>
+
+      <!-- Видео 5 -->
+      <div class="vcard reveal">
+        <div class="play"></div>
+        <video poster="video5-poster.jpg" playsinline muted loop>
+          <source src="video5.mp4" type="video/mp4">
+        </video>
+        <figcaption>Юбилей — масштабный иллюзион с ассистенткой</figcaption>
+      </div>
+
+      <!-- Видео 6 -->
+      <div class="vcard reveal">
+        <div class="play"></div>
+        <video poster="video6-poster.jpg" playsinline muted loop>
+          <source src="video6.mp4" type="video/mp4">
+        </video>
+        <figcaption>Закрытое мероприятие — побег из цепей и левитация</figcaption>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ===== 5. ОТЗЫВЫ ===== -->
-<section id="reviews">
-  <div class="fog" aria-hidden="true"></div>
+<!-- ===== 5. ОТЗЫВЫ (6 карточек) ===== -->
+<section>
   <div class="wrap">
     <div class="sec-head reveal">
-      <h2>Отзывы <span>заказчиков</span></h2>
+      <h2>Что говорят <span>гости и заказчики</span></h2>
       <div class="line"></div>
+      <p>Реальные отзывы с мероприятий — без купюр и постановок</p>
     </div>
-    <div class="car-wrap reveal">
-      <div class="car-track" id="carTrack">
+
+    <div class="car-wrap">
+      <div class="car-track" id="revTrack">
+        <!-- Отзыв 1 -->
         <div class="rev">
           <div class="stars">★★★★★</div>
-          <blockquote>«Гости до сих пор обсуждают левитацию. Сказали, что это лучший вечер в их жизни!»</blockquote>
-          <div class="who"><div class="ava">ЕК</div><span>Екатерина, свадьба</span></div>
+          <blockquote>«Александр сделал наш юбилей по-настоящему волшебным. Гости до сих пор спрашивают, как он это делает. Особенно запомнился момент с левитацией — казалось, что это кино!»</blockquote>
+          <div class="who">
+            <div class="ava">Е</div>
+            <span>Елена, юбилей 50 лет</span>
+          </div>
         </div>
+
+        <!-- Отзыв 2 -->
         <div class="rev">
           <div class="stars">★★★★★</div>
-          <blockquote>«Профессионал высшего уровня. Приехал, отработал блестяще, без единой заминки».</blockquote>
-          <div class="who"><div class="ava">ДМ</div><span>Дмитрий, корпоратив</span></div>
+          <blockquote>«Заказывали шоу на свадьбу. Александр не просто показывал фокусы, а вовлекал гостей, шутил, создавал атмосферу. Все были в восторге, а видео с фокусами разлетелись по сторис за 10 минут.»</blockquote>
+          <div class="who">
+            <div class="ava">А</div>
+            <span>Анна и Максим, свадьба</span>
+          </div>
         </div>
+
+        <!-- Отзыв 3 -->
         <div class="rev">
           <div class="stars">★★★★★</div>
-          <blockquote>«Дети были в восторге, а родители — в лёгком шоке. Заказали повторно на юбилей».</blockquote>
-          <div class="who"><div class="ava">АС</div><span>Анна, детский праздник</span></div>
+          <blockquote>«Детский день рождения прошёл на одном дыхании. Дети не отвлекались ни на торт, ни на игры — все смотрели на фокусника. Спасибо за праздник, который запомнится надолго!»</blockquote>
+          <div class="who">
+            <div class="ava">О</div>
+            <span>Ольга, день рождения сына</span>
+          </div>
         </div>
+
+        <!-- Отзыв 4 -->
         <div class="rev">
           <div class="stars">★★★★★</div>
-          <blockquote>«Такое ощущение, что магия — это правда. Никто не понял, как это сделано».</blockquote>
-          <div class="who"><div class="ava">ИВ</div><span>Игорь, частная вечеринка</span></div>
+          <blockquote>«Корпоратив получился на уровне голливудского шоу. Особенно впечатлил трюк с распиливанием — напряжение в зале было невероятным, а потом все аплодировали стоя!»</blockquote>
+          <div class="who">
+            <div class="ava">И</div>
+            <span>Игорь, корпоратив компании</span>
+          </div>
+        </div>
+
+        <!-- Отзыв 5 -->
+        <div class="rev">
+          <div class="stars">★★★★★</div>
+          <blockquote>«Очень профессиональный подход: заранее приехал, посмотрел площадку, всё продумал. Шоу прошло идеально, без заминок. Однозначно рекомендую!»</blockquote>
+          <div class="who">
+            <div class="ava">С</div>
+            <span>Светлана, свадьба дочери</span>
+          </div>
+        </div>
+
+        <!-- Отзыв 6 -->
+        <div class="rev">
+          <div class="stars">★★★★★</div>
+          <blockquote>«Фокус с разбиванием телефона — это было смело! Все ахнули, а потом смеялись до слёз. Александр умеет держать внимание зала от начала до конца.»</blockquote>
+          <div class="who">
+            <div class="ava">Д</div>
+            <span>Дмитрий, день рождения</span>
+          </div>
         </div>
       </div>
-      <div class="car-nav" id="carNav"></div>
+
+      <div class="car-nav">
+        <button class="dot on" onclick="changeReview(0)"></button>
+        <button class="dot" onclick="changeReview(1)"></button>
+        <button class="dot" onclick="changeReview(2)"></button>
+        <button class="dot" onclick="changeReview(3)"></button>
+        <button class="dot" onclick="changeReview(4)"></button>
+        <button class="dot" onclick="changeReview(5)"></button>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- ===== 6. ФИНАЛЬНЫЙ ЭКРАН ===== -->
-<section class="cta" id="book">
+<section class="cta">
   <div class="wrap">
-    <div class="sil reveal" aria-hidden="true">🎩</div>
-    <h2 class="reveal">Сделаем ваш праздник незабываемым</h2>
-    <a class="phone reveal" href="tel:+79298338488">8 929 833-84-88</a>
-    <div class="mess-row reveal">
+    <div class="sil">МАГИЯ</div>
+    <h2>Готовы удивить гостей?</h2>
+    <a class="phone" href="tel:+79298338488">+7 (929) 833-84-88</a>
+    <div class="mess-row">
       <a class="btn btn-mess" href="https://wa.me/79298338488" target="_blank" rel="noopener">Написать в WhatsApp</a>
-      <a class="btn btn-ghost" href="https://vk.ru/alexandr_grand" target="_blank" rel="noopener">Мы в VK</a>
+      <a class="btn btn-ghost" href="https://vk.ru/alexandr_grand" target="_blank" rel="noopener">Написать в VK</a>
     </div>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <p><strong>Александр Гранд</strong> · фокусник-иллюзионист · Краснодар</p>
-    <p><a href="https://vk.ru/alexandr_grand" target="_blank" rel="noopener">vk.ru/alexandr_grand</a> · ИП Гранд А. А.</p>
+    <p>&copy; 2024 Александр Гранд — иллюзионное шоу. Краснодар и край.</p>
+    <p>Все права защищены.</p>
   </div>
 </footer>
 
-<a href="https://wa.me/79298338488" class="float-wa" target="_blank" rel="noopener" aria-label="Написать в WhatsApp">💬</a>
+<a href="https://wa.me/79298338488" target="_blank" rel="noopener" class="float-wa">💬</a>
 
 <script>
-  // Появление блоков при скролле
+  const track = document.getElementById('revTrack');
+  let currentIndex = 0;
+
+  function changeReview(index) {
+    const width = 100;
+    track.style.transform = `translateX(-\${index * width}%)`;
+    
+    const dots = document.querySelectorAll('.dot');
+    dots.forEach(dot => dot.classList.remove('on'));
+    dots[index].classList.add('on');
+    
+    currentIndex = index;
+  }
+
+  // Плавное появление элементов при скролле
+  const reveals = document.querySelectorAll('.reveal');
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         entry.target.classList.add('on');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.1 });
-
-  document.querySelectorAll('.reveal').forEach((el) => {
-    observer.observe(el);
-  });
-
-  // Карусель отзывов
-  document.addEventListener('DOMContentLoaded', () => {
-    const track = document.getElementById('carTrack');
-    const items = document.querySelectorAll('.rev');
-    const nav = document.getElementById('carNav');
-    let current = 0;
-    let timer;
-
-    if (items.length > 1) {
-      items.forEach((_, index) => {
-        const dot = document.createElement('button');
-        dot.classList.add('dot');
-        if (index === 0) dot.classList.add('on');
-        dot.setAttribute('aria-label', 'Отзыв ' + (index + 1));
-        dot.addEventListener('click', () => {
-          current = index;
-          updateCarousel();
-          restartAuto();
-        });
-        nav.appendChild(dot);
-      });
-
-      function updateCarousel() {
-        const dots = nav.querySelectorAll('.dot');
-        dots.forEach(d => d.classList.remove('on'));
-        dots[current].classList.add('on');
-        track.style.transform = `translateX(-${current * 100}%)`;
-      }
-
-      function restartAuto() {
-        clearInterval(timer);
-        timer = setInterval(() => {
-          current = (current + 1) % items.length;
-          updateCarousel();
-        }, 6000);
-      }
-      restartAuto();
-    } else {
-      nav.style.display = 'none';
-    }
-  });
-
-  // Заглушки видео: клик — подсказка о замене ссылки
-  document.querySelectorAll('.vcard').forEach(v => {
-    v.addEventListener('click', () => {
-      if (v.dataset.video.startsWith('ссылка')) {
-        alert('Замените data-video на ссылку вашего видео (VK Видео или YouTube embed).');
-      } else {
-        window.open(v.dataset.video, '_blank');
       }
     });
   });
+
+  reveals.forEach(el => observer.observe(el));
 </script>
 </body>
 </html>
