@@ -71,7 +71,6 @@
       object-position: center top;
       display: block;
     }
-    /* Шторка стала заметно светлее, чтобы фото было видно */
     .hero-overlay {
       position: absolute; inset: 0;
       background: linear-gradient(180deg, rgba(11,11,18,.15) 0%, rgba(11,11,18,.35) 55%, var(--bg) 100%);
@@ -281,7 +280,7 @@
     footer a { color: var(--gold); text-decoration: none; }
     footer a:hover { text-decoration: underline; }
 
-    /* плавающая кнопка */
+    /* плавающие кнопки */
     .float-wa {
       position: fixed; right: 20px; bottom: 20px; z-index: 50;
       width: 60px; height: 60px; border-radius: 50%;
@@ -292,11 +291,76 @@
       transition: transform .2s;
     }
     .float-wa:hover { transform: scale(1.1); }
+    .float-max {
+      position: fixed; right: 20px; bottom: 90px; z-index: 60;
+      padding: 12px 22px; border-radius: 999px; border: none;
+      font-family: inherit; font-size: 15px; font-weight: bold; letter-spacing: .03em;
+      cursor: pointer; text-decoration: none;
+      color: #14121c; background: linear-gradient(120deg, var(--gold), var(--gold-bright));
+      box-shadow: 0 8px 26px rgba(212,175,55,.45);
+      transition: transform .2s;
+    }
+    .float-max:hover { transform: scale(1.05); }
 
     .mid-cta { text-align: center; margin-top: 44px; }
 
     .reveal { opacity: 0; transform: translateY(34px); transition: opacity .8s ease, transform .8s ease; }
     .reveal.on { opacity: 1; transform: none; }
+
+    /* ---------- модальное окно ---------- */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(11,11,18,.92);
+      backdrop-filter: blur(6px);
+      z-index: 55;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      transition: opacity .3s ease;
+    }
+    .modal-overlay.active {
+      display: flex;
+      opacity: 1;
+    }
+    .modal-window {
+      background: var(--bg-2);
+      border: 1px solid rgba(212,175,55,.2);
+      border-radius: 18px;
+      padding: 32px;
+      max-width: 480px;
+      width: 92%;
+      position: relative;
+      box-shadow: 0 20px 50px rgba(11,11,18,.8);
+      transform: scale(.95);
+      transition: transform .3s cubic-bezier(.25,.8,.25,1);
+    }
+    .modal-overlay.active .modal-window {
+      transform: scale(1);
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .modal-header h3 {
+      font-size: 22px;
+      color: var(--gold);
+      margin: 0;
+      text-transform: uppercase;
+    }
+    .close-btn {
+      font-size: 28px;
+      line-height: 1;
+      color: #fff;
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: 6px;
+      transition: background .2s;
+    }
+    .close-btn:hover { background: rgba(255,255,255,.1); }
 
     /* ---------- адаптив ---------- */
     @media (max-width: 1200px) {
@@ -307,6 +371,7 @@
       .formats { grid-template-columns: 1fr; }
       .vgrid { grid-template-columns: 1fr; }
 
+      /* герой: контент прижат к верху, плашка выше головы артиста */
       .hero { align-items: flex-start; padding-top: 60px; background: url('hero-mobile.jpg') no-repeat center top / cover; }
       .hero h1 { font-size: clamp(28px, 8vw, 40px); }
       .hero .sub { margin-top: 14px; }
@@ -323,6 +388,8 @@
       .rev { padding: 30px 20px; }
       .btn { width: 100%; }
       .btn-row { flex-direction: column; align-items: stretch; }
+      .modal-window { padding: 24px; }
+      .modal-window .mess-row { flex-direction: column; }
     }
   </style>
 </head>
@@ -344,7 +411,7 @@
     <p class="sub">Свадьбы · Корпоративы · Детские праздники</p>
     <div class="btn-row">
       <a class="btn btn-gold" href="https://wa.me/79298338488?text=Здравствуйте!%20Хочу%20узнать%20свободные%20даты" target="_blank" rel="noopener">Узнать свободные даты</a>
-      <a class="btn btn-ghost" href="#formats">Смотреть форматы</a>
+      <a class="btn btn-ghost" href="https://max.ru/u/f9LHodD0cOL1PSbwYiwrNb6st-1SlqnVpROxo1EkTv89G2EOQGB6jh9xgpo" target="_blank" rel="noopener">Написать в MAX</a>
     </div>
   </div>
   <a class="scroll-hint" href="#formats" aria-label="Листайте вниз">⌄</a>
@@ -588,7 +655,7 @@
     <a class="phone reveal" href="tel:+79298338488">8 929 833-84-88</a>
     <div class="mess-row reveal">
       <a class="btn btn-gold" href="https://wa.me/79298338488" target="_blank" rel="noopener">Написать в WhatsApp</a>
-      <a class="btn btn-ghost" href="https://vk.ru/alexandr_grand" target="_blank" rel="noopener">Мы в VK</a>
+      <a class="btn btn-ghost" href="https://max.ru/u/f9LHodD0cOL1PSbwYiwrNb6st-1SlqnVpROxo1EkTv89G2EOQGB6jh9xgpo" target="_blank" rel="noopener">Написать в MAX</a>
     </div>
   </div>
 </section>
@@ -596,11 +663,32 @@
 <footer>
   <div class="wrap">
     <p><strong>Александр Гранд</strong> · фокусник-иллюзионист · Краснодар и край</p>
-    <p><a href="https://vk.ru/alexandr_grand" target="_blank" rel="noopener">vk.ru/alexandr_grand</a> · ИП Гранд А. А.</p>
+    <p><a href="https://vk.ru/alexandr_grand" target="_blank" rel="noopener">vk.ru/alexandr_grand</a></p>
   </div>
 </footer>
 
+<!-- Плавающие кнопки -->
+<a class="float-max" href="https://max.ru/u/f9LHodD0cOL1PSbwYiwrNb6st-1SlqnVpROxo1EkTv89G2EOQGB6jh9xgpo" target="_blank" rel="noopener">Написать в Макс</a>
 <a href="https://wa.me/79298338488" class="float-wa" target="_blank" rel="noopener" aria-label="Написать в WhatsApp">💬</a>
+
+<!-- Модальное окно -->
+<div id="maxModal" class="modal-overlay">
+  <div class="modal-window">
+    <div class="modal-header">
+      <h3>Выберите мессенджер</h3>
+      <span class="close-btn" id="closeMaxModal">&times;</span>
+    </div>
+    <div class="modal-content">
+      <p style="color: var(--muted); margin-bottom: 20px;">
+        Мы на связи в MAX и WhatsApp — выберите, где вам удобнее написать.
+      </p>
+      <div class="mess-row" style="justify-content: center; gap: 16px;">
+        <a class="btn btn-gold" href="https://max.ru/u/f9LHodD0cOL1PSbwYiwrNb6st-1SlqnVpROxo1EkTv89G2EOQGB6jh9xgpo" target="_blank" rel="noopener">Написать в MAX</a>
+        <a class="btn btn-ghost" href="https://wa.me/79298338488?text=Здравствуйте!%20Хочу%20узнать%20свободные%20даты" target="_blank" rel="noopener">Написать в WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</div>
 
 <script>
   // Появление блоков при скролле
@@ -648,6 +736,17 @@
       }, 6000);
     }
     restartAuto();
+  });
+
+  // Модальное окно «Написать в Макс»
+  const openBtn = document.getElementById('openMaxModal');
+  const closeBtn = document.getElementById('closeMaxModal');
+  const modal = document.getElementById('maxModal');
+
+  if (openBtn) openBtn.addEventListener('click', () => modal.classList.add('active'));
+  if (closeBtn) closeBtn.addEventListener('click', () => modal.classList.remove('active'));
+  if (modal) modal.addEventListener('click', (e) => {
+    if (e.target === modal) modal.classList.remove('active');
   });
 </script>
 </body>
