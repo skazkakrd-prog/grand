@@ -254,29 +254,26 @@
       background: linear-gradient(transparent, rgba(0,0,0,.75));
     }
 
-    /* отзывы */
-    .car-wrap { position: relative; max-width: 760px; margin: 0 auto; }
-    .car-track { display: flex; transition: transform .5s ease; }
-    .rev {
-      min-width: 100%; padding: 40px 46px; text-align: center;
-      background: var(--card); border: 1px solid rgba(212,175,55,.2); border-radius: 18px;
+    /* ---------- отзывы: сетка скринов ---------- */
+    .rgrid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
     }
-    .rev .stars { color: var(--gold); letter-spacing: 4px; }
-    .rev blockquote { font-size: 18px; font-style: italic; margin: 18px 0; color: #e6e0f2; }
-    .rev .who { display: flex; align-items: center; justify-content: center; gap: 12px; }
-    .ava {
-      width: 46px; height: 46px; border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 16px; color: #14121c; font-weight: bold;
-      background: linear-gradient(135deg, var(--gold), var(--violet));
+    .rcard {
+      display: block;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(212,175,55,.2);
+      background: #14121c;
+      transition: transform .3s, border-color .3s;
     }
-    .rev .who span { font-size: 14px; color: var(--muted); }
-    .car-nav { display: flex; justify-content: center; gap: 10px; margin-top: 24px; }
-    .dot {
-      width: 9px; height: 9px; border-radius: 50%; border: none; cursor: pointer;
-      background: rgba(255,255,255,.2); transition: background .3s, transform .3s;
+    .rcard:hover { transform: translateY(-6px); border-color: var(--gold); }
+    .rcard img {
+      display: block;
+      width: 100%;
+      height: auto;
     }
-    .dot.on { background: var(--gold); transform: scale(1.25); }
 
     /* финальный экран */
     .cta {
@@ -318,10 +315,12 @@
     @media (max-width: 1200px) {
       .formats { grid-template-columns: repeat(2, 1fr); }
       .vgrid { grid-template-columns: repeat(2, 1fr); }
+      .rgrid { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 768px) {
       .formats { grid-template-columns: 1fr; }
       .vgrid { grid-template-columns: 1fr; }
+      .rgrid { grid-template-columns: 1fr; }
 
       /* Герой: вертикальная колонка на всю высоту экрана */
       .hero {
@@ -375,7 +374,6 @@
       .step { display: grid; grid-template-columns: 64px 1fr; gap: 16px; text-align: left; padding: 20px; }
       .step .num { margin: 0; }
       .step h3 { margin-top: 4px; }
-      .rev { padding: 30px 20px; }
       .btn { width: 100%; }
       .btn-row { flex-direction: column; align-items: stretch; }
 
@@ -549,6 +547,7 @@
 </section>
 
 <!-- ===== 4. КАДРЫ С РЕАЛЬНЫХ ПРАЗДНИКОВ (ВИДЕО С ОБЛОЖКАМИ) ===== -->
+<!-- Обложки лежат в папке img (1.webp … 6.webp). Вместо ССЫЛКА_НА_ВИДЕО_№ — ссылки на ролики -->
 <section id="video">
   <div class="beams" aria-hidden="true"></div>
   <div class="wrap">
@@ -559,35 +558,33 @@
     </div>
 
     <div class="vgrid">
-      <!-- Обложки лежат в папке img2 (1.webp … 6.webp).
-           Вместо ССЫЛКА_НА_ВИДЕО_№ вставь ссылки на ролики (YouTube/VK). -->
       <a class="vcard reveal" href="https://vk.ru/wall177719129_446" target="_blank" rel="noopener">
-        <img src="img2/1.webp" alt="Средний Формат" onerror="this.style.display='none'">
+        <img src="img/1.webp" alt="Средний формат" onerror="this.style.display='none'">
         <div class="play"></div>
-        <figcaption>Средний Формат</figcaption>
+        <figcaption>Средний формат</figcaption>
       </a>
       <a class="vcard reveal" href="https://vk.ru/wall177719129_457" target="_blank" rel="noopener">
-        <img src="img2/2.webp" alt="Крупный Формат" onerror="this.style.display='none'">
+        <img src="img/2.webp" alt="Крупный формат" onerror="this.style.display='none'">
         <div class="play"></div>
-        <figcaption>Крупный Формат</figcaption>
+        <figcaption>Крупный формат</figcaption>
       </a>
       <a class="vcard reveal" href="https://vk.ru/wall177719129_463" target="_blank" rel="noopener">
-        <img src="img2/3.webp" alt="Корпоратив" onerror="this.style.display='none'">
+        <img src="img/3.webp" alt="Корпоратив" onerror="this.style.display='none'">
         <div class="play"></div>
         <figcaption>Корпоратив</figcaption>
       </a>
       <a class="vcard reveal" href="ССЫЛКА_НА_ВИДЕО_4" target="_blank" rel="noopener">
-        <img src="img2/4.webp" alt="Детский праздник — морская свинка" onerror="this.style.display='none'">
+        <img src="img/4.webp" alt="Детский праздник — морская свинка" onerror="this.style.display='none'">
         <div class="play"></div>
         <figcaption>Детский праздник — морская свинка</figcaption>
       </a>
       <a class="vcard reveal" href="ССЫЛКА_НА_ВИДЕО_5" target="_blank" rel="noopener">
-        <img src="img2/5.webp" alt="Юбилей — фокус с верёвкой" onerror="this.style.display='none'">
+        <img src="img/5.webp" alt="Юбилей — фокус с верёвкой" onerror="this.style.display='none'">
         <div class="play"></div>
         <figcaption>Юбилей — фокус с верёвкой</figcaption>
       </a>
       <a class="vcard reveal" href="ССЫЛКА_НА_ВИДЕО_6" target="_blank" rel="noopener">
-        <img src="img2/6.webp" alt="Александр Гранд — интро шоу" onerror="this.style.display='none'">
+        <img src="img/6.webp" alt="Александр Гранд — интро шоу" onerror="this.style.display='none'">
         <div class="play"></div>
         <figcaption>Александр Гранд — интро шоу</figcaption>
       </a>
@@ -599,50 +596,35 @@
   </div>
 </section>
 
-<!-- ===== 5. ОТЗЫВЫ ===== -->
+<!-- ===== 5. ОТЗЫВЫ (реальные скрины из папки img2) ===== -->
 <section id="reviews">
   <div class="fog" aria-hidden="true"></div>
   <div class="wrap">
     <div class="sec-head reveal">
       <h2>Отзывы <span>заказчиков</span></h2>
       <div class="line"></div>
-      <p>Реальные отзывы с мероприятий</p>
+      <p>Реальные отзывы с мероприятий — с Авито и личных переписок</p>
     </div>
 
-    <div class="car-wrap reveal">
-      <div class="car-track" id="revTrack">
-        <div class="rev">
-          <div class="stars">★★★★★</div>
-          <blockquote>«Александр сделал наш юбилей по-настоящему волшебным. Гости до сих пор спрашивают, как он это делает. Особенно запомнился момент с левитацией — казалось, что это кино!»</blockquote>
-          <div class="who"><div class="ava">Е</div><span>Елена, юбилей 50 лет</span></div>
-        </div>
-        <div class="rev">
-          <div class="stars">★★★★★</div>
-          <blockquote>«Заказывали шоу на свадьбу. Александр не просто показывал фокусы, а вовлекал гостей, шутил, создавал атмосферу. Все были в восторге, а видео с фокусами разлетелись по сторис за 10 минут».</blockquote>
-          <div class="who"><div class="ava">А</div><span>Анна и Максим, свадьба</span></div>
-        </div>
-        <div class="rev">
-          <div class="stars">★★★★★</div>
-          <blockquote>«Детский день рождения прошёл на одном дыхании. Дети не отвлекались ни на торт, ни на игры — все смотрели на фокусника. Спасибо за праздник, который запомнится надолго!»</blockquote>
-          <div class="who"><div class="ava">О</div><span>Ольга, день рождения сына</span></div>
-        </div>
-        <div class="rev">
-          <div class="stars">★★★★★</div>
-          <blockquote>«Корпоратив получился на уровне голливудского шоу. Особенно впечатлил трюк с распиливанием — напряжение в зале было невероятным, а потом все аплодировали стоя!»</blockquote>
-          <div class="who"><div class="ava">И</div><span>Игорь, корпоратив компании</span></div>
-        </div>
-        <div class="rev">
-          <div class="stars">★★★★★</div>
-          <blockquote>«Очень профессиональный подход: заранее приехал, посмотрел площадку, всё продумал. Шоу прошло идеально, без заминок. Однозначно рекомендую!»</blockquote>
-          <div class="who"><div class="ava">С</div><span>Светлана, свадьба дочери</span></div>
-        </div>
-        <div class="rev">
-          <div class="stars">★★★★★</div>
-          <blockquote>«Фокус с разбиванием телефона — это было смело! Все ахнули, а потом смеялись до слёз. Александр умеет держать внимание зала от начала до конца».</blockquote>
-          <div class="who"><div class="ava">Д</div><span>Дмитрий, день рождения</span></div>
-        </div>
-      </div>
-      <div class="car-nav" id="carNav"></div>
+    <div class="rgrid">
+      <a class="rcard reveal" href="https://www.avito.ru/user/15039dae69730ded01c08894c9e3ba58/profile?src=sharing" target="_blank" rel="noopener">
+        <img src="img2/1.webp" alt="Отзыв — фокусник на детский праздник" loading="lazy">
+      </a>
+      <a class="rcard reveal" href="https://www.avito.ru/user/15039dae69730ded01c08894c9e3ba58/profile?src=sharing" target="_blank" rel="noopener">
+        <img src="img2/2.webp" alt="Отзыв — фокусник на свадьбу и юбилей" loading="lazy">
+      </a>
+      <a class="rcard reveal" href="https://www.avito.ru/user/15039dae69730ded01c08894c9e3ba58/profile?src=sharing" target="_blank" rel="noopener">
+        <img src="img2/3.webp" alt="Отзыв — детское представление" loading="lazy">
+      </a>
+      <a class="rcard reveal" href="https://www.avito.ru/user/15039dae69730ded01c08894c9e3ba58/profile?src=sharing" target="_blank" rel="noopener">
+        <img src="img2/4.webp" alt="Отзыв — выступление в детском саду" loading="lazy">
+      </a>
+      <a class="rcard reveal" href="https://www.avito.ru/user/15039dae69730ded01c08894c9e3ba58/profile?src=sharing" target="_blank" rel="noopener">
+        <img src="img2/5.webp" alt="Отзыв — фокусник на детском празднике" loading="lazy">
+      </a>
+      <a class="rcard reveal" href="https://www.avito.ru/user/15039dae69730ded01c08894c9e3ba58/profile?src=sharing" target="_blank" rel="noopener">
+        <img src="img2/6.webp" alt="Отзыв — фокусник на свадьбу, юбилей, корпоратив" loading="lazy">
+      </a>
     </div>
 
     <div class="mid-cta reveal">
@@ -682,42 +664,6 @@
     });
   }, { threshold: 0.1 });
   document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-  // Карусель отзывов
-  document.addEventListener('DOMContentLoaded', () => {
-    const track = document.getElementById('revTrack');
-    const items = document.querySelectorAll('.rev');
-    const nav = document.getElementById('carNav');
-    let current = 0;
-    let timer;
-
-    items.forEach((_, index) => {
-      const dot = document.createElement('button');
-      dot.classList.add('dot');
-      if (index === 0) dot.classList.add('on');
-      dot.setAttribute('aria-label', 'Отзыв ' + (index + 1));
-      dot.addEventListener('click', () => {
-        current = index;
-        updateCarousel();
-        restartAuto();
-      });
-      nav.appendChild(dot);
-    });
-
-    function updateCarousel() {
-      nav.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('on', i === current));
-      track.style.transform = 'translateX(-' + (current * 100) + '%)';
-    }
-
-    function restartAuto() {
-      clearInterval(timer);
-      timer = setInterval(() => {
-        current = (current + 1) % items.length;
-        updateCarousel();
-      }, 6000);
-    }
-    restartAuto();
-  });
 </script>
 </body>
 </html>
